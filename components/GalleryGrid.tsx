@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import Media from './Media';
 import Lightbox from './Lightbox';
+import HoverZoom from './motion/HoverZoom';
 import type { Photo } from '@/lib/types';
 
 const ASPECTS = ['aspect-[4/5]', 'aspect-square', 'aspect-[3/4]', 'aspect-[5/4]'];
@@ -31,13 +33,9 @@ export default function GalleryGrid({ photos, linkToEvent = false, pageSize = 18
             className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-md bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-600"
           >
             <div className={`relative ${ASPECTS[index % ASPECTS.length]}`}>
-              <Media
-                image={photo.image}
-                alt={photo.alt}
-                seed={photo.seed}
-                sizes="(min-width: 768px) 33vw, 50vw"
-                className="transition-transform duration-500 group-hover:scale-105"
-              />
+              <HoverZoom>
+                <Media image={photo.image} alt={photo.alt} seed={photo.seed} width={900} sizes="(min-width: 768px) 33vw, 50vw" />
+              </HoverZoom>
             </div>
           </button>
         ))}
@@ -45,15 +43,29 @@ export default function GalleryGrid({ photos, linkToEvent = false, pageSize = 18
 
       {visible < photos.length && (
         <div className="mt-8 text-center">
-          <button type="button" className="btn-outline" onClick={() => setVisible((v) => v + pageSize)}>
+          <motion.button
+            type="button"
+            className="btn-outline"
+            whileTap={{ scale: 0.98 }}
+            onClick={() => setVisible((v) => v + pageSize)}
+          >
             Show more photos
-          </button>
+          </motion.button>
         </div>
       )}
 
-      {active !== null && (
-        <Lightbox photos={photos} index={active} onIndex={setActive} onClose={() => setActive(null)} linkToEvent={linkToEvent} />
-      )}
+      <AnimatePresence>
+        {active !== null && (
+          <Lightbox
+            key="lightbox"
+            photos={photos}
+            index={active}
+            onIndex={setActive}
+            onClose={() => setActive(null)}
+            linkToEvent={linkToEvent}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

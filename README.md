@@ -69,3 +69,15 @@ If neither is set, the form opens WhatsApp with the inquiry pre-filled.
 - Each gallery photo has an optional **Photo type** (Mandap, Stage, Entrance, Haldi & Mehendi, Corporate). It powers the filters on Our Work. Photos without a type use the event's category.
 - Tick **Show on Homepage** to feature an event. The homepage shows featured events first, then the newest.
 - The About page text and the wedding function descriptions live in `app/about/page.tsx` and `app/services/page.tsx`.
+
+## Animations
+
+Built with `motion` (the current Framer Motion package). Everything lives in `components/motion/`:
+
+- `Reveal`: fade-up on scroll. `StaggerGrid` + `StaggerItem`: cards appear 0.08s apart.
+- `PageTransition` (used by `app/template.tsx`): soft fade and slide between pages.
+- `Hero` (`KenBurns`, `HeroItem`): the homepage opening sequence.
+- `ButtonLink`, `HoverZoom`: button press feedback and gentle photo zoom.
+- `MotionProvider`: turns animations down automatically for visitors who enable "reduce motion".
+
+Only `transform` and `opacity` are animated. The `/studio` admin is never wrapped or animated.

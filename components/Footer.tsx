@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ButtonLink from './motion/ButtonLink';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { NAV_LINKS, telLink, waLink } from '@/lib/utils';
 import type { SiteSettings } from '@/lib/types';
@@ -12,14 +13,9 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
         <div>
           <p className="font-serif text-3xl font-semibold">{settings.agencyName}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ivory/70">{settings.tagline}</p>
-          <a
-            href={waLink(settings.whatsappNumber, `Namaste ${settings.agencyName}! I’d like to plan an event.`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-whatsapp mt-6"
-          >
+          <ButtonLink href={waLink(settings.whatsappNumber, `Namaste ${settings.agencyName}! I’d like to plan an event.`)} external className="btn-whatsapp mt-6">
             Chat on WhatsApp
-          </a>
+          </ButtonLink>
         </div>
 
         <nav aria-label="Footer">

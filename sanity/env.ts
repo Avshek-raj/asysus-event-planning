@@ -4,6 +4,6 @@
 const rawProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 
 export const hasSanity = Boolean(rawProjectId);
-export const projectId = rawProjectId || '3jwixa77';
+export const projectId = rawProjectId || 'unset-project-id';
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
 export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2025-01-01';

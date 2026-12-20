@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import MotionProvider from '@/components/motion/MotionProvider';
 import ChromeGate from '@/components/ChromeGate';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
+        <MotionProvider>
         <ChromeGate>
           <Navbar agencyName={settings.agencyName} />
         </ChromeGate>
@@ -62,6 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer settings={settings} />
           <WhatsAppFloat whatsappNumber={settings.whatsappNumber} agencyName={settings.agencyName} />
         </ChromeGate>
+        </MotionProvider>
       </body>
     </html>
   );

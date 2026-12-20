@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { motion } from 'motion/react';
 import { CheckCircle2, Loader2, MessageCircle, Send } from 'lucide-react';
+import ButtonLink from './motion/ButtonLink';
 import { EVENT_TYPES, waLink } from '@/lib/utils';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -90,9 +92,9 @@ export default function ContactForm({ agencyName, whatsappNumber, packageNames }
         <p className="mx-auto mt-3 max-w-md text-ink/75">
           We will reply within one working day. For a faster answer, send the same details on WhatsApp.
         </p>
-        <a href={waLink(whatsappNumber, summary)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
+        <ButtonLink href={waLink(whatsappNumber, summary)} external className="btn-whatsapp mt-6">
           <MessageCircle aria-hidden className="h-4 w-4" /> Continue on WhatsApp
-        </a>
+        </ButtonLink>
         <button type="button" onClick={() => setStatus('idle')} className="mt-4 block w-full text-sm text-ink/70 underline underline-offset-4">
           Send another inquiry
         </button>
@@ -159,7 +161,7 @@ export default function ContactForm({ agencyName, whatsappNumber, packageNames }
         </p>
       )}
 
-      <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+      <motion.button type="submit" whileTap={{ scale: 0.98 }} disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
         {status === 'sending' ? (
           <>
             <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> Sending…
@@ -169,7 +171,7 @@ export default function ContactForm({ agencyName, whatsappNumber, packageNames }
             <Send aria-hidden className="h-4 w-4" /> Request a consultation
           </>
         )}
-      </button>
+      </motion.button>
     </form>
   );
 }

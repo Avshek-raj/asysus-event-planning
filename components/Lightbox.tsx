@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Media from './Media';
+import { EASE } from './motion/ease';
 import type { Photo } from '@/lib/types';
 
 interface LightboxProps {
@@ -39,12 +42,17 @@ export default function Lightbox({ photos, index, onIndex, onClose, linkToEvent 
 
   if (!photo) return null;
 
-  return (
-    <div
+  // Rendered into <body> so page transitions can never offset this full-screen layer.
+  return createPortal(
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${total}: ${photo.eventTitle}`}
       className="fixed inset-0 z-[60] flex flex-col bg-ink/95 text-ivory"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3, ease: EASE }}
       onClick={onClose}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0].clientX;
@@ -75,9 +83,16 @@ export default function Lightbox({ photos, index, onIndex, onClose, linkToEvent 
       </div>
 
       <div className="relative mx-auto min-h-0 w-full max-w-5xl flex-1 px-2 md:px-14" onClick={(e) => e.stopPropagation()}>
-        <div className="relative h-full w-full">
+        <motion.div
+          key={photo.id}
+          className="relative h-full w-full"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.96 }}
+          transition={{ duration: 0.4, ease: EASE }}
+        >
           <Media image={photo.image} alt={photo.alt} seed={photo.seed} fit="contain" sizes="100vw" priority />
-        </div>
+        </motion.div>
         {total > 1 && (
           <>
             <button
@@ -108,6 +123,7 @@ export default function Lightbox({ photos, index, onIndex, onClose, linkToEvent 
           </Link>
         )}
       </div>
-    </div>
+    </motion.div>,
+    document.body,
   );
 }

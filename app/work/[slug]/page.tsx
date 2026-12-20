@@ -5,6 +5,9 @@ import { CalendarDays, MapPin, MessageCircle } from 'lucide-react';
 import EventCard from '@/components/EventCard';
 import GalleryGrid from '@/components/GalleryGrid';
 import Media from '@/components/Media';
+import ButtonLink from '@/components/motion/ButtonLink';
+import Reveal from '@/components/motion/Reveal';
+import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import { getAllEvents, getEventBySlug, getEventSlugs, getSettings } from '@/lib/data';
 import { buildPhotos } from '@/lib/photos';
 import { formatDate, waLink } from '@/lib/utils';
@@ -45,29 +48,31 @@ export default async function EventPage({ params }: PageProps) {
 
   return (
     <article>
-      <header className="container-x pb-10 pt-12 md:pt-20">
-        <Link href="/work" className="text-link text-sm">Back to all work</Link>
-        {event.category && <p className="kicker mt-8">{event.category}</p>}
-        <h1 className="heading-xl mt-2 max-w-4xl">{event.title}</h1>
-        <dl className="mt-6 flex flex-col gap-2 text-ink/80 sm:flex-row sm:flex-wrap sm:gap-x-8">
-          {event.venue && (
-            <div className="flex items-center gap-2">
-              <dt className="sr-only">Venue</dt>
-              <MapPin aria-hidden className="h-4 w-4 text-bronze-700" />
-              <dd>{event.venue}</dd>
-            </div>
-          )}
-          {date && (
-            <div className="flex items-center gap-2">
-              <dt className="sr-only">Date</dt>
-              <CalendarDays aria-hidden className="h-4 w-4 text-bronze-700" />
-              <dd>{date}</dd>
-            </div>
-          )}
-        </dl>
+      <header className="container-x pb-10 pt-24 md:pt-28">
+        <Reveal>
+          <Link href="/work" className="text-link text-sm">Back to all work</Link>
+          {event.category && <p className="kicker mt-8">{event.category}</p>}
+          <h1 className="heading-xl mt-2 max-w-4xl">{event.title}</h1>
+          <dl className="mt-6 flex flex-col gap-2 text-ink/80 sm:flex-row sm:flex-wrap sm:gap-x-8">
+            {event.venue && (
+              <div className="flex items-center gap-2">
+                <dt className="sr-only">Venue</dt>
+                <MapPin aria-hidden className="h-4 w-4 text-bronze-700" />
+                <dd>{event.venue}</dd>
+              </div>
+            )}
+            {date && (
+              <div className="flex items-center gap-2">
+                <dt className="sr-only">Date</dt>
+                <CalendarDays aria-hidden className="h-4 w-4 text-bronze-700" />
+                <dd>{date}</dd>
+              </div>
+            )}
+          </dl>
+        </Reveal>
       </header>
 
-      <div className="container-x">
+      <Reveal className="container-x" delay={0.1}>
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sand md:aspect-[16/8]">
           <Media
             image={event.coverImage ?? event.gallery?.[0]}
@@ -77,51 +82,56 @@ export default async function EventPage({ params }: PageProps) {
             sizes="(min-width: 1152px) 1100px, 100vw"
           />
         </div>
-      </div>
+      </Reveal>
 
       {event.story && (
         <section className="container-x section !pb-8" aria-labelledby="story-heading">
-          <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-16">
+          <Reveal className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-16">
             <h2 id="story-heading" className="font-serif text-3xl">The story</h2>
             <p className="max-w-2xl whitespace-pre-line font-serif text-xl leading-relaxed md:text-2xl">{event.story}</p>
-          </div>
+          </Reveal>
         </section>
       )}
 
       {photos.length > 0 && (
         <section className="container-x section" aria-labelledby="gallery-heading">
-          <h2 id="gallery-heading" className="heading-lg">Gallery</h2>
-          <div className="mt-10">
-            <GalleryGrid photos={photos} />
-          </div>
+          <Reveal>
+            <h2 id="gallery-heading" className="heading-lg">Gallery</h2>
+            <div className="mt-10">
+              <GalleryGrid photos={photos} />
+            </div>
+          </Reveal>
         </section>
       )}
 
       <section className="bg-sand/60 py-14 text-center md:py-20">
-        <div className="container-x">
+        <Reveal className="container-x">
           <h2 className="heading-lg mx-auto max-w-2xl">Want something like this for your event?</h2>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/contact" className="btn-primary">Book a Consultation</Link>
-            <a
+            <ButtonLink href="/contact" className="btn-primary">Book a Consultation</ButtonLink>
+            <ButtonLink
               href={waLink(settings.whatsappNumber, `Namaste ${settings.agencyName}! I loved “${event.title}” and would like something similar.`)}
-              target="_blank"
-              rel="noopener noreferrer"
+              external
               className="btn-whatsapp"
             >
               <MessageCircle aria-hidden className="h-4 w-4" /> Chat on WhatsApp
-            </a>
+            </ButtonLink>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {more.length > 0 && (
         <section className="container-x section" aria-labelledby="more-heading">
-          <h2 id="more-heading" className="heading-lg">More from our work</h2>
-          <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <h2 id="more-heading" className="heading-lg">More from our work</h2>
+          </Reveal>
+          <StaggerGrid className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((item) => (
-              <EventCard key={item._id} event={item} />
+              <StaggerItem key={item._id}>
+                <EventCard event={item} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </section>
       )}
     </article>

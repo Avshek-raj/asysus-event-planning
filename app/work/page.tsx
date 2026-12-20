@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Reveal from '@/components/motion/Reveal';
 import WorkExplorer from '@/components/WorkExplorer';
 import { getAllEvents } from '@/lib/data';
 
@@ -15,7 +16,8 @@ export default async function WorkPage() {
 
   return (
     <>
-      <header className="container-x pb-10 pt-16 md:pt-24">
+      <header className="container-x pb-10 pt-24 md:pt-28">
+        <Reveal>
         <p className="kicker">Our work</p>
         <h1 className="heading-xl mt-3 max-w-3xl">Celebrations we have had the honour of planning.</h1>
         <p className="lede mt-6">Filter by the part of the event you want to see, then open any story for the full gallery.</p>
@@ -25,6 +27,7 @@ export default async function WorkPage() {
             your first event to replace them.
           </p>
         )}
+      </Reveal>
       </header>
       <WorkExplorer events={events} />
     </>

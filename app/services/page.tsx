@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Check, MessageCircle } from 'lucide-react';
+import ButtonLink from '@/components/motion/ButtonLink';
+import Reveal from '@/components/motion/Reveal';
+import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import { getSettings } from '@/lib/data';
 import { formatNPR, waLink } from '@/lib/utils';
 
@@ -31,60 +34,67 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <header className="container-x pb-6 pt-16 md:pt-24">
-        <p className="kicker">Services &amp; packages</p>
-        <h1 className="heading-xl mt-3 max-w-3xl">Every function, designed as one story.</h1>
-        <p className="lede mt-6">
-          Plan a single ceremony or a week of celebrations. We design, build and manage the details so each function
-          feels connected and nothing is left to chance.
-        </p>
+      <header className="container-x pb-6 pt-24 md:pt-28">
+        <Reveal>
+          <p className="kicker">Services &amp; packages</p>
+          <h1 className="heading-xl mt-3 max-w-3xl">Every function, designed as one story.</h1>
+          <p className="lede mt-6">
+            Plan a single ceremony or a week of celebrations. We design, build and manage the details so each function
+            feels connected and nothing is left to chance.
+          </p>
+        </Reveal>
       </header>
 
       <section className="section container-x" aria-labelledby="functions-heading">
-        <h2 id="functions-heading" className="heading-lg">Wedding functions</h2>
-        <dl className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
+        <Reveal>
+          <h2 id="functions-heading" className="heading-lg">Wedding functions</h2>
+        </Reveal>
+        <StaggerGrid as="dl" className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
           {FUNCTIONS.map((item) => (
-            <div key={item.name} className="grid gap-2 py-6 md:grid-cols-[1fr_2.5fr] md:gap-10">
+            <StaggerItem key={item.name} className="grid gap-2 py-6 md:grid-cols-[1fr_2.5fr] md:gap-10">
               <dt className="font-serif text-2xl font-medium">{item.name}</dt>
               <dd className="max-w-xl text-ink/75">{item.text}</dd>
-            </div>
+            </StaggerItem>
           ))}
-        </dl>
+        </StaggerGrid>
       </section>
 
       <section className="bg-sand/60 py-16 md:py-24" aria-labelledby="corporate-heading">
         <div className="container-x grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
-          <div>
+          <Reveal>
             <h2 id="corporate-heading" className="heading-lg">Corporate &amp; private events</h2>
             <p className="mt-5 max-w-md text-ink/75">
               The same attention to design and timing, scaled to your guest list. We work with your brand, venue rules
               and schedule to deliver a polished event.
             </p>
-          </div>
-          <ul className="space-y-4">
+          </Reveal>
+          <StaggerGrid as="ul" className="space-y-4">
             {PRIVATE_EVENTS.map((item) => (
-              <li key={item} className="flex gap-3 border-b border-ink/15 pb-4">
+              <StaggerItem as="li" key={item} className="flex gap-3 border-b border-ink/15 pb-4">
                 <Check aria-hidden className="mt-1 h-5 w-5 shrink-0 text-bronze-700" />
                 <span className="text-lg">{item}</span>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGrid>
         </div>
       </section>
 
       <section id="packages" className="section container-x scroll-mt-20" aria-labelledby="packages-heading">
-        <p className="kicker">Decoration packages</p>
-        <h2 id="packages-heading" className="heading-lg mt-2 max-w-2xl">Choose a starting point</h2>
-        <p className="lede mt-4">
-          Prices are starting rates for a single main-day event in the Kathmandu Valley. Your final quote depends on
-          venue, guest count and design.
-        </p>
+        <Reveal>
+          <p className="kicker">Decoration packages</p>
+          <h2 id="packages-heading" className="heading-lg mt-2 max-w-2xl">Choose a starting point</h2>
+          <p className="lede mt-4">
+            Prices are starting rates for a single main-day event in the Kathmandu Valley. Your final quote depends on
+            venue, guest count and design.
+          </p>
+        </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <StaggerGrid className="mt-12 grid gap-6 lg:grid-cols-3">
           {settings.packages.map((pkg, index) => {
             const dark = Boolean(pkg.highlighted);
             return (
-              <article
+              <StaggerItem
+                as="article"
                 key={pkg._key ?? index}
                 className={`relative flex flex-col rounded-2xl border p-7 md:p-8 ${
                   dark ? 'border-ink bg-ink text-ivory' : 'border-ink/15 bg-white'
@@ -109,25 +119,26 @@ export default async function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <a
+                <ButtonLink
                   href={waLink(
                     settings.whatsappNumber,
                     `Namaste ${settings.agencyName}! I’d like a quote for the ${pkg.name} decoration package.`,
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  external
                   className="btn-whatsapp mt-8"
                 >
                   <MessageCircle aria-hidden className="h-4 w-4" /> Get Quote on WhatsApp
-                </a>
-              </article>
+                </ButtonLink>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
 
-        <p className="mt-10 text-ink/75">
-          Need something different? <Link href="/contact" className="text-link">Request a custom consultation</Link>.
-        </p>
+        <Reveal>
+          <p className="mt-10 text-ink/75">
+            Need something different? <Link href="/contact" className="text-link">Request a custom consultation</Link>.
+          </p>
+        </Reveal>
       </section>
     </>
   );

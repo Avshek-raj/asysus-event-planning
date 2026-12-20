@@ -1,8 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import EventCard from './EventCard';
 import GalleryGrid from './GalleryGrid';
+import { EASE } from './motion/ease';
 import { buildPhotos } from '@/lib/photos';
 import { categoryTags, WORK_FILTERS, type WorkFilter } from '@/lib/utils';
 import type { EventDiary } from '@/lib/types';
@@ -31,21 +33,32 @@ export default function WorkExplorer({ events }: { events: EventDiary[] }) {
       <div className="sticky top-16 z-30 border-b border-ink/10 bg-ivory/95 backdrop-blur">
         <div className="container-x">
           <div role="group" aria-label="Filter by category" className="-mx-1 flex gap-2 overflow-x-auto px-1 py-3">
-            {WORK_FILTERS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setFilter(item)}
-                aria-pressed={filter === item}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                  filter === item
-                    ? 'border-bronze-700 bg-bronze-700 text-ivory'
-                    : 'border-ink/20 text-ink hover:border-ink'
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+            {WORK_FILTERS.map((item) => {
+              const active = filter === item;
+              return (
+                <motion.button
+                  key={item}
+                  type="button"
+                  onClick={() => setFilter(item)}
+                  aria-pressed={active}
+                  whileTap={{ scale: 0.97 }}
+                  className={`relative shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                    active ? 'border-bronze-700' : 'border-ink/20 hover:border-ink'
+                  }`}
+                >
+                  {/* The bronze pill glides between tabs (transform-based layout animation). */}
+                  {active && (
+                    <motion.span
+                      layoutId="work-filter-pill"
+                      aria-hidden
+                      className="absolute inset-0 rounded-full bg-bronze-700"
+                      transition={{ duration: 0.45, ease: EASE }}
+                    />
+                  )}
+                  <span className={`relative transition-colors duration-300 ${active ? 'text-ivory' : 'text-ink'}`}>{item}</span>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -54,15 +67,23 @@ export default function WorkExplorer({ events }: { events: EventDiary[] }) {
         <h2 id="events-heading" className="heading-lg">
           Planned events
         </h2>
-        {filteredEvents.length > 0 ? (
-          <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout" initial={false}>
             {filteredEvents.map((event) => (
-              <EventCard key={event._id} event={event} />
+              <motion.div
+                key={event._id}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.45, ease: EASE }}
+              >
+                <EventCard event={event} />
+              </motion.div>
             ))}
-          </div>
-        ) : (
-          <p className="mt-6 text-ink/70">No events match “{filter}” yet. Try another category.</p>
-        )}
+          </AnimatePresence>
+        </div>
+        {filteredEvents.length === 0 && <p className="mt-6 text-ink/70">No events match “{filter}” yet. Try another category.</p>}
       </section>
 
       <section className="border-t border-ink/10 bg-sand/60 py-16 md:py-24" aria-labelledby="photos-heading">
@@ -75,11 +96,21 @@ export default function WorkExplorer({ events }: { events: EventDiary[] }) {
             {filter !== 'All' ? ` in ${filter}` : ''}. Tap any photo to enlarge it.
           </p>
           <div className="mt-10">
-            {filteredPhotos.length > 0 ? (
-              <GalleryGrid key={filter} photos={filteredPhotos} linkToEvent />
-            ) : (
-              <p className="text-ink/70">No photos in this category yet.</p>
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={filter}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.3, ease: EASE }}
+              >
+                {filteredPhotos.length > 0 ? (
+                  <GalleryGrid photos={filteredPhotos} linkToEvent />
+                ) : (
+                  <p className="text-ink/70">No photos in this category yet.</p>
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
