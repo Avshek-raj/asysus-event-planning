@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+  ::selection {
+    @apply bg-bronze-700 text-ivory;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  /* Small italic serif label, used sparingly to introduce a section. */
+  .kicker {
+    @apply font-serif text-xl italic text-bronze-700;
+  }
+  .heading-xl {
+    @apply font-serif text-[2.75rem] font-medium leading-[1.02] tracking-tight sm:text-6xl md:text-7xl;
+  }
+  .heading-lg {
+    @apply font-serif text-3xl font-medium leading-[1.1] tracking-tight sm:text-4xl md:text-5xl;
+  }
+  .lede {
+    @apply max-w-xl text-base leading-relaxed text-ink/75 md:text-lg;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-600;
+  }
+  .btn-primary {
+    @apply btn bg-bronze-700 text-ivory hover:bg-ink;
+  }
+  .btn-outline {
+    @apply btn border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-ivory;
+  }
+  .btn-outline-light {
+    @apply btn border border-ivory/60 text-ivory hover:bg-ivory hover:text-ink;
+  }
+  .btn-whatsapp {
+    @apply btn bg-green-700 text-white hover:bg-green-800;
+  }
+  .text-link {
+    @apply font-medium text-bronze-700 underline decoration-bronze-700/40 underline-offset-4 transition-colors hover:decoration-bronze-700;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field {
+    @apply w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-bronze-700 focus:outline-none focus:ring-2 focus:ring-bronze-700/20;
+  }
+}

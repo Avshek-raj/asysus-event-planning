@@ -1,0 +1,26 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+.vercel
+*.tsbuildinfo
+
+
+# --- Sanity (required for the CMS) -----------------------------------------
+# Create a free project at https://www.sanity.io/manage and copy its Project ID.
+NEXT_PUBLIC_SANITY_PROJECT_ID=3jwixa77
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2025-01-01
+
+# --- Site -------------------------------------------------------------------
+# Your live domain (use http://localhost:3000 while developing).
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# --- Consultation form (use ONE of these; both are free) -------------------
+# Web3Forms: get a free access key at https://web3forms.com (enter your inbox email).
+NEXT_PUBLIC_WEB3FORMS_KEY=
+# Formspree: paste the endpoint of a form created at https://formspree.io, e.g. https://formspree.io/f/abcdwxyz
+NEXT_PUBLIC_FORMSPREE_ENDPOINT=
+# If both are empty, the form falls back to opening WhatsApp with the inquiry pre-filled.
