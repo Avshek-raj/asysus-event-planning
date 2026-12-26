@@ -23,6 +23,10 @@ export const fallbackSettings: SiteSettings = {
         'Aisle styling and guest seating accents',
         'On-site setup and teardown crew',
       ],
+      sampleImages: [
+        { _key: 'essential-stage', caption: 'Intimate Floral Stage', alt: 'Placeholder for an intimate floral stage' },
+        { _key: 'essential-entrance', caption: 'Welcome Entrance', alt: 'Placeholder for a wedding welcome entrance' },
+      ],
       highlighted: false,
     },
     {
@@ -36,6 +40,10 @@ export const fallbackSettings: SiteSettings = {
         'Table centrepieces and lounge styling',
         'Lighting design and photo corner',
         'Dedicated event coordinator on the day',
+      ],
+      sampleImages: [
+        { _key: 'signature-mandap', caption: 'Signature Mandap', alt: 'Placeholder for a signature mandap' },
+        { _key: 'signature-stage', caption: 'Floral Reception Stage', alt: 'Placeholder for a floral reception stage' },
       ],
       highlighted: true,
     },
@@ -51,7 +59,49 @@ export const fallbackSettings: SiteSettings = {
         'Grand entrance, mandap, stage and dining styling',
         'Full planning team and vendor coordination',
       ],
+      sampleImages: [
+        { _key: 'luxury-stage', caption: 'Luxury Reception Stage', alt: 'Placeholder for a luxury reception stage' },
+        { _key: 'luxury-entrance', caption: 'Grand Floral Entrance', alt: 'Placeholder for a grand floral entrance' },
+      ],
       highlighted: false,
+    },
+  ],
+  serviceShowcase: [
+    {
+      _key: 'showcase-wedding',
+      title: 'Wedding Functions',
+      description: 'A considered design story connecting every ceremony, celebration and reception.',
+      packageTag: 'Luxury',
+    },
+    {
+      _key: 'showcase-stage',
+      title: 'Floral & Stage Decor',
+      description: 'Reception stages and floral backdrops shaped around your venue, colours and celebration.',
+      packageTag: 'Signature',
+    },
+    {
+      _key: 'showcase-mandap',
+      title: 'Mandap Styling',
+      description: 'Thoughtful ceremony mandaps that bring fresh florals and family traditions together.',
+      packageTag: 'Luxury',
+    },
+    {
+      _key: 'showcase-functions',
+      title: 'Mehendi & Haldi',
+      description: 'Colourful canopies, marigolds and relaxed seating for joyful daytime functions.',
+      packageTag: 'Essential',
+    },
+    {
+      _key: 'showcase-entrance',
+      title: 'Wedding Entrances',
+      description: 'A warm first impression, from floral arches to a fully styled guest arrival.',
+      packageTag: 'Signature',
+    },
+    {
+      _key: 'showcase-corporate',
+      title: 'Corporate Setups',
+      description: 'Polished stages, branded entrances and lighting for launches, galas and company events.',
+      packageTag: 'Custom',
     },
   ],
   testimonials: [

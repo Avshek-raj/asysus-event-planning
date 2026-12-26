@@ -4,7 +4,10 @@ import { Check, MessageCircle } from 'lucide-react';
 import ButtonLink from '@/components/motion/ButtonLink';
 import Reveal from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
+import SetupGallery from '@/components/SetupGallery';
 import { getSettings } from '@/lib/data';
+import { fallbackSettings } from '@/lib/fallback';
+import type { ServiceShowcaseItem } from '@/lib/types';
 import { formatNPR, waLink } from '@/lib/utils';
 
 export const revalidate = 60;
@@ -44,6 +47,21 @@ export default async function ServicesPage() {
           </p>
         </Reveal>
       </header>
+
+      <section className="section container-x" aria-labelledby="lookbook-heading">
+        <Reveal>
+          <p className="kicker">The lookbook</p>
+          <h2 id="lookbook-heading" className="heading-lg mt-2 max-w-2xl">See how your celebration could feel.</h2>
+          <p className="lede mt-4">
+            Browse ceremony, floral, entrance and event setups. Open a photo to ask us about creating something similar.
+          </p>
+        </Reveal>
+        <SetupGallery
+          items={settings.serviceShowcase}
+          whatsappNumber={settings.whatsappNumber}
+          layout="cards"
+        />
+      </section>
 
       <section className="section container-x" aria-labelledby="functions-heading">
         <Reveal>
@@ -92,6 +110,13 @@ export default async function ServicesPage() {
         <StaggerGrid className="mt-12 grid gap-6 lg:grid-cols-3">
           {settings.packages.map((pkg, index) => {
             const dark = Boolean(pkg.highlighted);
+            const sampleImages =
+              pkg.sampleImages?.length ? pkg.sampleImages : fallbackSettings.packages[index]?.sampleImages ?? [];
+            const packageLookbook: ServiceShowcaseItem[] = sampleImages.slice(0, 4).map((image, imageIndex) => ({
+              _key: image._key ?? `${pkg.name}-sample-${imageIndex}`,
+              title: image.caption || `${pkg.name} setup ${imageIndex + 1}`,
+              image,
+            }));
             return (
               <StaggerItem
                 as="article"
@@ -111,6 +136,13 @@ export default async function ServicesPage() {
                 {pkg.description && (
                   <p className={`mt-4 text-sm leading-relaxed ${dark ? 'text-ivory/80' : 'text-ink/75'}`}>{pkg.description}</p>
                 )}
+                <SetupGallery
+                  items={packageLookbook}
+                  whatsappNumber={settings.whatsappNumber}
+                  layout="thumbnails"
+                  packageName={pkg.name}
+                  dark={dark}
+                />
                 <ul className="mt-6 flex-1 space-y-3 text-sm">
                   {(pkg.features ?? []).map((feature) => (
                     <li key={feature} className="flex gap-3">

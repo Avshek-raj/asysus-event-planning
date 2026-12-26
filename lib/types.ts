@@ -30,7 +30,23 @@ export interface PackageTier {
   startingPriceNPR: number;
   description?: string | null;
   features?: string[] | null;
+  sampleImages?: PackageSampleImage[] | null;
   highlighted?: boolean | null;
+}
+
+export interface PackageSampleImage extends SanityImage {
+  caption?: string | null;
+}
+
+export type PackageTag = 'Essential' | 'Signature' | 'Luxury' | 'Custom';
+
+export interface ServiceShowcaseItem {
+  _key?: string;
+  title: string;
+  description?: string | null;
+  image?: SanityImage | null;
+  packageTag?: PackageTag | null;
+  startingPriceHint?: string | null;
 }
 
 export interface Testimonial {
@@ -49,6 +65,7 @@ export interface SiteSettings {
   address: string;
   inquiryHours: string;
   packages: PackageTier[];
+  serviceShowcase: ServiceShowcaseItem[];
   testimonials: Testimonial[];
 }
 

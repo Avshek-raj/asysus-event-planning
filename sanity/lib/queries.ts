@@ -16,7 +16,14 @@ const galleryFields = groq`{ _key, alt, tag, asset, hotspot, crop }`;
 
 export const settingsQuery = groq`*[_type == "siteSettings"][0]{
   agencyName, tagline, phone, whatsappNumber, email, address, inquiryHours,
-  packages[]{ _key, name, startingPriceNPR, description, features, highlighted },
+  packages[]{
+    _key, name, startingPriceNPR, description, features, highlighted,
+    "sampleImages": sampleImages[]{ _key, asset, hotspot, crop, caption, alt }
+  },
+  "serviceShowcase": serviceShowcase[]{
+    _key, title, description, packageTag, startingPriceHint,
+    "image": image{ asset, hotspot, crop, alt }
+  },
   testimonials[]{ _key, clientName, eventType, quote }
 }`;
 

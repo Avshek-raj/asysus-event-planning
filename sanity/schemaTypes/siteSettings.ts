@@ -54,6 +54,24 @@ export default defineType({
               description: 'One line per item.',
             }),
             defineField({
+              name: 'sampleImages',
+              title: 'Package lookbook photos',
+              type: 'array',
+              description: 'Add up to four real setup photos for this package.',
+              of: [
+                defineArrayMember({
+                  type: 'image',
+                  title: 'Setup photo',
+                  options: { hotspot: true },
+                  fields: [
+                    defineField({ name: 'caption', title: 'Caption', type: 'string' }),
+                    defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
+                  ],
+                }),
+              ],
+              validation: (rule) => rule.max(4).warning('Use up to four package lookbook photos.'),
+            }),
+            defineField({
               name: 'highlighted',
               title: 'Highlight as “Most loved”',
               type: 'boolean',
@@ -61,10 +79,59 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { title: 'name', price: 'startingPriceNPR' },
-            prepare: ({ title, price }) => ({
+            select: { title: 'name', price: 'startingPriceNPR', images: 'sampleImages' },
+            prepare: ({ title, price, images }) => ({
               title,
-              subtitle: typeof price === 'number' ? `From NPR ${price.toLocaleString('en-IN')}` : 'Add a starting price',
+              subtitle: [
+                typeof price === 'number' ? `From NPR ${price.toLocaleString('en-IN')}` : 'Add a starting price',
+                `${images?.length ?? 0} lookbook photos`,
+              ].join(' · '),
+            }),
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'serviceShowcase',
+      title: 'Service lookbook',
+      type: 'array',
+      description: 'Photos shown on Services & Packages. Add a stage, mandap, entrance, function and corporate setup.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'serviceShowcaseItem',
+          title: 'Service photo',
+          fields: [
+            defineField({ name: 'title', title: 'Setup title', type: 'string', validation: (rule) => rule.required() }),
+            defineField({ name: 'description', title: 'Short description', type: 'text', rows: 3 }),
+            defineField({
+              name: 'image',
+              title: 'Setup photo',
+              type: 'image',
+              options: { hotspot: true },
+              fields: [defineField({ name: 'alt', title: 'Alt text', type: 'string' })],
+            }),
+            defineField({
+              name: 'packageTag',
+              title: 'Package tag',
+              type: 'string',
+              options: {
+                list: ['Essential', 'Signature', 'Luxury', 'Custom'].map((value) => ({ title: value, value })),
+              },
+            }),
+            defineField({
+              name: 'startingPriceHint',
+              title: 'Starting price hint',
+              type: 'string',
+              description: 'Optional. Example: From NPR 65,000',
+            }),
+          ],
+          preview: {
+            select: { title: 'title', subtitle: 'packageTag', media: 'image' },
+            prepare: ({ title, subtitle, media }) => ({
+              title,
+              subtitle: subtitle ? `${subtitle} package` : 'Custom setup',
+              media,
             }),
           },
         }),
