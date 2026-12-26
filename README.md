@@ -69,7 +69,7 @@ If neither is set, the form opens WhatsApp with the inquiry pre-filled.
 `.github/workflows/deploy-pages.yml` builds a static copy of the site and publishes it on every push to `main`.
 
 1. In the repository open **Settings → Pages** and set **Source** to **GitHub Actions** (not "Deploy from a branch", which shows this README instead of the site).
-2. In **Settings → Secrets and variables → Actions → Variables** add the values you use from `.env.example`, at least `NEXT_PUBLIC_SANITY_PROJECT_ID`. Without it the site shows the sample content. `NEXT_PUBLIC_SITE_URL` is set automatically.
+2. In **Settings → Secrets and variables → Actions → Variables** (repository secrets, or the `github-pages` environment, also work) add the values you use from `.env.example`, at least `NEXT_PUBLIC_SANITY_PROJECT_ID`. Without it the site shows the sample content. `NEXT_PUBLIC_SITE_URL` is set automatically.
 3. Open **Actions → Deploy to GitHub Pages → Run workflow**, or push to `main`.
 4. For `/studio`, add `https://<username>.github.io` to Sanity **API → CORS origins** (with **Allow credentials**).
 
