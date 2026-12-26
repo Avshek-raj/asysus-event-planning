@@ -9,7 +9,7 @@ import ButtonLink from '@/components/motion/ButtonLink';
 import Reveal from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import { getAllEvents, getEventBySlug, getEventSlugs, getSettings } from '@/lib/data';
-import { buildPhotos } from '@/lib/photos';
+import { buildPhotos, eventPhoto } from '@/lib/photos';
 import { formatDate, waLink } from '@/lib/utils';
 import { urlFor } from '@/sanity/lib/image';
 
@@ -42,6 +42,7 @@ export default async function EventPage({ params }: PageProps) {
   const [event, settings, allEvents] = await Promise.all([getEventBySlug(slug), getSettings(), getAllEvents()]);
   if (!event) notFound();
 
+  const cover = eventPhoto(event);
   const photos = buildPhotos([event]);
   const date = formatDate(event.eventDate);
   const more = allEvents.filter((item) => item.slug !== event.slug).slice(0, 3);
@@ -72,17 +73,18 @@ export default async function EventPage({ params }: PageProps) {
         </Reveal>
       </header>
 
-      <Reveal className="container-x" delay={0.1}>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sand md:aspect-[16/8]">
-          <Media
-            image={event.coverImage ?? event.gallery?.[0]}
-            alt={`${event.title} cover photo`}
-            seed={event._id}
-            priority
-            sizes="(min-width: 1152px) 1100px, 100vw"
-          />
-        </div>
-      </Reveal>
+      {cover && (
+        <Reveal className="container-x" delay={0.1}>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sand md:aspect-[16/8]">
+            <Media
+              image={cover}
+              alt={`${event.title} cover photo`}
+              priority
+              sizes="(min-width: 1152px) 1100px, 100vw"
+            />
+          </div>
+        </Reveal>
+      )}
 
       {event.story && (
         <section className="container-x section !pb-8" aria-labelledby="story-heading">

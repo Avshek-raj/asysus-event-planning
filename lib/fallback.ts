@@ -1,4 +1,4 @@
-import type { EventDiary, SanityImage, SiteSettings } from './types';
+import type { EventDiary, SiteSettings } from './types';
 
 // Sample content shown until the first real entries are added in the Studio.
 // Replace the phone / WhatsApp numbers by filling in "Agency Info" in /studio.
@@ -54,44 +54,7 @@ export const fallbackSettings: SiteSettings = {
       highlighted: false,
     },
   ],
-  serviceShowcase: [
-    {
-      _key: 'showcase-wedding',
-      title: 'Wedding Functions',
-      description: 'A considered design story connecting every ceremony, celebration and reception.',
-      packageTag: 'Luxury',
-    },
-    {
-      _key: 'showcase-stage',
-      title: 'Floral & Stage Decor',
-      description: 'Reception stages and floral backdrops shaped around your venue, colours and celebration.',
-      packageTag: 'Signature',
-    },
-    {
-      _key: 'showcase-mandap',
-      title: 'Mandap Styling',
-      description: 'Thoughtful ceremony mandaps that bring fresh florals and family traditions together.',
-      packageTag: 'Luxury',
-    },
-    {
-      _key: 'showcase-functions',
-      title: 'Mehendi & Haldi',
-      description: 'Colourful canopies, marigolds and relaxed seating for joyful daytime functions.',
-      packageTag: 'Essential',
-    },
-    {
-      _key: 'showcase-entrance',
-      title: 'Wedding Entrances',
-      description: 'A warm first impression, from floral arches to a fully styled guest arrival.',
-      packageTag: 'Signature',
-    },
-    {
-      _key: 'showcase-corporate',
-      title: 'Corporate Setups',
-      description: 'Polished stages, branded entrances and lighting for launches, galas and company events.',
-      packageTag: 'Custom',
-    },
-  ],
+  serviceShowcase: [],
   testimonials: [
     {
       _key: 't1',
@@ -117,9 +80,6 @@ export const fallbackSettings: SiteSettings = {
   ],
 };
 
-const photos = (prefix: string, tags: (string | undefined)[]): SanityImage[] =>
-  tags.map((tag, index) => ({ _key: `${prefix}-${index}`, tag: tag ?? null, alt: null }));
-
 export const fallbackEvents: EventDiary[] = [
   {
     _id: 'sample-asmi-shashank',
@@ -131,7 +91,6 @@ export const fallbackEvents: EventDiary[] = [
     featured: true,
     story:
       'A forest-edge ceremony with a cascading white and blush floral mandap, a lantern-lit aisle and a reception stage framed in dried pampas. Sample content: replace it from the Studio.',
-    gallery: photos('asmi', ['Mandap', 'Stage', 'Entrance', 'Mandap', undefined, 'Stage', 'Entrance', undefined]),
     isSample: true,
   },
   {
@@ -144,7 +103,6 @@ export const fallbackEvents: EventDiary[] = [
     featured: true,
     story:
       'A sun-soaked afternoon of marigold canopies, floor cushions and hand-painted signage for a family of two hundred.',
-    gallery: photos('marigold', ['Haldi & Mehendi', 'Haldi & Mehendi', 'Entrance', 'Haldi & Mehendi', undefined, 'Haldi & Mehendi']),
     isSample: true,
   },
   {
@@ -157,7 +115,6 @@ export const fallbackEvents: EventDiary[] = [
     featured: true,
     story:
       'A traditional Newari courtyard dressed in deep red, brass and fresh jasmine, with a mandap designed to respect the architecture around it.',
-    gallery: photos('heritage', ['Mandap', 'Mandap', 'Stage', 'Entrance', undefined, 'Mandap']),
     isSample: true,
   },
   {
@@ -170,7 +127,6 @@ export const fallbackEvents: EventDiary[] = [
     featured: false,
     story:
       'A black-tie corporate gala for 350 guests with a sculpted stage, branded entrance and warm uplighting throughout the hall.',
-    gallery: photos('gala', ['Corporate', 'Stage', 'Entrance', 'Corporate', undefined]),
     isSample: true,
   },
   {
@@ -182,7 +138,6 @@ export const fallbackEvents: EventDiary[] = [
     eventDate: '2025-07-26',
     featured: false,
     story: 'An intimate ring ceremony for sixty guests under fairy lights, with a ceremony arch of eucalyptus and white roses.',
-    gallery: photos('engagement', ['Stage', 'Entrance', undefined, 'Stage']),
     isSample: true,
   },
   {
@@ -194,7 +149,6 @@ export const fallbackEvents: EventDiary[] = [
     eventDate: '2025-06-12',
     featured: false,
     story: 'A music-filled evening with a layered, mirror-and-brass stage, hanging florals and a dance floor lit like a courtyard festival.',
-    gallery: photos('sangeet', ['Stage', 'Stage', 'Mandap', undefined]),
     isSample: true,
   },
 ];

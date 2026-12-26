@@ -1,4 +1,5 @@
 import { groq } from 'next-sanity';
+import { LOOKBOOK_SLOTS } from '@/lib/lookbook';
 
 const cardFields = groq`
   _id,
@@ -22,6 +23,10 @@ export const settingsQuery = groq`*[_type == "siteSettings"][0]{
     "image": image{ asset, hotspot, crop, alt }
   },
   testimonials[]{ _key, clientName, eventType, quote }
+}`;
+
+export const siteImagesQuery = groq`*[_type == "siteImages"][0]{
+  homeHero, aboutStory, ${LOOKBOOK_SLOTS.map((slot) => slot.field).join(', ')}
 }`;
 
 // Featured events first, then newest. Shows the latest 3 even if nothing is ticked "featured".

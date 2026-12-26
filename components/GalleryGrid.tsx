@@ -34,7 +34,7 @@ export default function GalleryGrid({ photos, linkToEvent = false, pageSize = 18
           >
             <div className={`relative ${ASPECTS[index % ASPECTS.length]}`}>
               <HoverZoom>
-                <Media image={photo.image} alt={photo.alt} seed={photo.seed} sizes="(min-width: 768px) 33vw, 50vw" />
+                <Media image={photo.image} alt={photo.alt} sizes="(min-width: 768px) 33vw, 50vw" />
               </HoverZoom>
             </div>
           </button>

@@ -6,7 +6,8 @@ import { HeroItem, KenBurns } from '@/components/motion/Hero';
 import ButtonLink from '@/components/motion/ButtonLink';
 import Reveal from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
-import { getFeaturedEvents, getSettings } from '@/lib/data';
+import { getFeaturedEvents, getSettings, getSiteImages } from '@/lib/data';
+import { eventPhoto, hasPhoto } from '@/lib/photos';
 import { waLink } from '@/lib/utils';
 
 export const revalidate = 60;
@@ -37,17 +38,18 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const [settings, events] = await Promise.all([getSettings(), getFeaturedEvents()]);
-  const heroImage = events[0]?.coverImage;
+  const [settings, events, images] = await Promise.all([getSettings(), getFeaturedEvents(), getSiteImages()]);
+  // Set under "Website Images" in the Studio; until then, borrow the first event's photo.
+  const heroImage = hasPhoto(images.homeHero) ? images.homeHero : events.map(eventPhoto).find(hasPhoto);
 
   return (
     <>
       {/* Hero */}
       <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-ink text-ivory md:items-center">
         <KenBurns className="absolute inset-0 -z-10">
-          {heroImage?.asset ? (
+          {heroImage ? (
             <>
-              <Media image={heroImage} alt="" seed="hero" priority sizes="100vw" />
+              <Media image={heroImage} alt="" priority sizes="100vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/30" />
             </>
           ) : (

@@ -3,7 +3,9 @@ import { Check } from 'lucide-react';
 import ButtonLink from '@/components/motion/ButtonLink';
 import Reveal from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
-import { getSettings } from '@/lib/data';
+import Media from '@/components/Media';
+import { getSettings, getSiteImages } from '@/lib/data';
+import { hasPhoto } from '@/lib/photos';
 
 export const revalidate = 60;
 
@@ -34,7 +36,8 @@ const VENUE_TYPES = [
 ];
 
 export default async function AboutPage() {
-  const settings = await getSettings();
+  const [settings, images] = await Promise.all([getSettings(), getSiteImages()]);
+  const storyPhoto = hasPhoto(images.aboutStory) ? images.aboutStory : null;
 
   return (
     <>
@@ -46,14 +49,18 @@ export default async function AboutPage() {
       </header>
 
       <section className="container-x section !pt-10" aria-labelledby="story-heading">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
-          <Reveal>
-            <div
-              className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-t-full bg-gradient-to-br from-ink to-bronze-700"
-              role="img"
-              aria-label="Decorative arch in warm bronze tones"
-            />
-          </Reveal>
+        <div className={storyPhoto ? 'grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16' : 'max-w-3xl'}>
+          {storyPhoto && (
+            <Reveal>
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-t-full bg-sand">
+                <Media
+                  image={storyPhoto}
+                  alt={storyPhoto.alt || `${settings.agencyName} at work`}
+                  sizes="(min-width: 768px) 384px, 90vw"
+                />
+              </div>
+            </Reveal>
+          )}
           <Reveal delay={0.1}>
             <h2 id="story-heading" className="heading-lg">Our story</h2>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/80">
