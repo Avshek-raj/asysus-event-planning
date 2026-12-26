@@ -54,24 +54,6 @@ export default defineType({
               description: 'One line per item.',
             }),
             defineField({
-              name: 'sampleImages',
-              title: 'Package lookbook photos',
-              type: 'array',
-              description: 'Add up to four real setup photos for this package.',
-              of: [
-                defineArrayMember({
-                  type: 'image',
-                  title: 'Setup photo',
-                  options: { hotspot: true },
-                  fields: [
-                    defineField({ name: 'caption', title: 'Caption', type: 'string' }),
-                    defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
-                  ],
-                }),
-              ],
-              validation: (rule) => rule.max(4).warning('Use up to four package lookbook photos.'),
-            }),
-            defineField({
               name: 'highlighted',
               title: 'Highlight as “Most loved”',
               type: 'boolean',
@@ -79,13 +61,10 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { title: 'name', price: 'startingPriceNPR', images: 'sampleImages' },
-            prepare: ({ title, price, images }) => ({
+            select: { title: 'name', price: 'startingPriceNPR' },
+            prepare: ({ title, price }) => ({
               title,
-              subtitle: [
-                typeof price === 'number' ? `From NPR ${price.toLocaleString('en-IN')}` : 'Add a starting price',
-                `${images?.length ?? 0} lookbook photos`,
-              ].join(' · '),
+              subtitle: typeof price === 'number' ? `From NPR ${price.toLocaleString('en-IN')}` : 'Add a starting price',
             }),
           },
         }),

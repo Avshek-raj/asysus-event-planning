@@ -7,3 +7,6 @@ export const hasSanity = Boolean(rawProjectId);
 export const projectId = rawProjectId || 'unset-project-id';
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
 export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2025-01-01';
+
+/** True when building the static copy of the site for GitHub Pages. */
+export const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
