@@ -30,12 +30,7 @@ export interface PackageTier {
   startingPriceNPR: number;
   description?: string | null;
   features?: string[] | null;
-  sampleImages?: PackageSampleImage[] | null;
   highlighted?: boolean | null;
-}
-
-export interface PackageSampleImage extends SanityImage {
-  caption?: string | null;
 }
 
 export type PackageTag = 'Essential' | 'Signature' | 'Luxury' | 'Custom';

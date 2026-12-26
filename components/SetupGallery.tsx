@@ -15,9 +15,6 @@ import { hotspotPosition, urlFor } from '@/sanity/lib/image';
 interface SetupGalleryProps {
   items: ServiceShowcaseItem[];
   whatsappNumber: string;
-  layout: 'cards' | 'thumbnails';
-  packageName?: string;
-  dark?: boolean;
 }
 
 const PLACEHOLDER_GRADIENTS = [
@@ -32,7 +29,7 @@ function packageLabel(tag?: string | null): string | null {
   return tag === 'Custom' ? 'Custom Setup' : `${tag} Package`;
 }
 
-export default function SetupGallery({ items, whatsappNumber, layout, packageName, dark = false }: SetupGalleryProps) {
+export default function SetupGallery({ items, whatsappNumber }: SetupGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const selectedPhoto = selectedIndex === null ? null : items[selectedIndex];
 
@@ -54,18 +51,12 @@ export default function SetupGallery({ items, whatsappNumber, layout, packageNam
 
   if (!items.length) return null;
 
-  const badgeFor = (photo: ServiceShowcaseItem) => packageLabel(photo.packageTag ?? packageName);
+  const badgeFor = (photo: ServiceShowcaseItem) => packageLabel(photo.packageTag);
   const photoName = (photo: ServiceShowcaseItem) => photo.title || photo.image?.alt || 'Event setup';
 
   return (
     <>
-      <StaggerGrid
-        className={
-          layout === 'cards'
-            ? 'mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
-            : 'mt-6 grid grid-cols-2 gap-3'
-        }
-      >
+      <StaggerGrid className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((photo, index) => {
           const label = badgeFor(photo);
           const alt = photo.image?.alt || photo.title;
@@ -84,7 +75,7 @@ export default function SetupGallery({ items, whatsappNumber, layout, packageNam
                       src={urlFor(photo.image).width(1600).auto('format').url()}
                       alt={alt}
                       fill
-                      sizes={layout === 'cards' ? '(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw' : '(min-width: 1024px) 240px, 45vw'}
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                       style={{ objectPosition: hotspotPosition(photo.image) }}
                     />
@@ -103,22 +94,15 @@ export default function SetupGallery({ items, whatsappNumber, layout, packageNam
                     </span>
                   )}
                 </span>
-                {layout === 'cards' && (
-                  <span className="block p-4">
-                    <span className="block font-serif text-xl font-medium">{photo.title}</span>
-                    {photo.description && (
-                      <span className="mt-2 block text-sm leading-relaxed text-ink/70">{photo.description}</span>
-                    )}
-                    {photo.startingPriceHint && (
-                      <span className="mt-3 block text-sm font-medium text-bronze-700">{photo.startingPriceHint}</span>
-                    )}
-                  </span>
-                )}
-                {layout === 'thumbnails' && (
-                  <span className={`block px-2 py-2 text-left text-sm font-medium ${dark ? 'text-ivory' : 'text-ink'}`}>
-                    {photo.title}
-                  </span>
-                )}
+                <span className="block p-4">
+                  <span className="block font-serif text-xl font-medium">{photo.title}</span>
+                  {photo.description && (
+                    <span className="mt-2 block text-sm leading-relaxed text-ink/70">{photo.description}</span>
+                  )}
+                  {photo.startingPriceHint && (
+                    <span className="mt-3 block text-sm font-medium text-bronze-700">{photo.startingPriceHint}</span>
+                  )}
+                </span>
               </button>
             </StaggerItem>
           );

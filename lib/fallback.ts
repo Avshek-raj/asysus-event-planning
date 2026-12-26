@@ -23,10 +23,6 @@ export const fallbackSettings: SiteSettings = {
         'Aisle styling and guest seating accents',
         'On-site setup and teardown crew',
       ],
-      sampleImages: [
-        { _key: 'essential-stage', caption: 'Intimate Floral Stage', alt: 'Placeholder for an intimate floral stage' },
-        { _key: 'essential-entrance', caption: 'Welcome Entrance', alt: 'Placeholder for a wedding welcome entrance' },
-      ],
       highlighted: false,
     },
     {
@@ -41,10 +37,6 @@ export const fallbackSettings: SiteSettings = {
         'Lighting design and photo corner',
         'Dedicated event coordinator on the day',
       ],
-      sampleImages: [
-        { _key: 'signature-mandap', caption: 'Signature Mandap', alt: 'Placeholder for a signature mandap' },
-        { _key: 'signature-stage', caption: 'Floral Reception Stage', alt: 'Placeholder for a floral reception stage' },
-      ],
       highlighted: true,
     },
     {
@@ -58,10 +50,6 @@ export const fallbackSettings: SiteSettings = {
         'Décor for every function, from mehendi to reception',
         'Grand entrance, mandap, stage and dining styling',
         'Full planning team and vendor coordination',
-      ],
-      sampleImages: [
-        { _key: 'luxury-stage', caption: 'Luxury Reception Stage', alt: 'Placeholder for a luxury reception stage' },
-        { _key: 'luxury-entrance', caption: 'Grand Floral Entrance', alt: 'Placeholder for a grand floral entrance' },
       ],
       highlighted: false,
     },
