@@ -64,6 +64,17 @@ If neither is set, the form opens WhatsApp with the inquiry pre-filled.
 5. Add the live URL to Sanity **API → CORS origins** (with **Allow credentials**), otherwise `/studio` will not load on the live site.
 6. The owner then manages everything at `https://your-domain/studio`.
 
+## 5. Deploy to GitHub Pages (free alternative)
+
+`.github/workflows/deploy-pages.yml` builds a static copy of the site and publishes it on every push to `main`.
+
+1. In the repository open **Settings → Pages** and set **Source** to **GitHub Actions** (not "Deploy from a branch", which shows this README instead of the site).
+2. In **Settings → Secrets and variables → Actions → Variables** add the values you use from `.env.example`, at least `NEXT_PUBLIC_SANITY_PROJECT_ID`. Without it the site shows the sample content. `NEXT_PUBLIC_SITE_URL` is set automatically.
+3. Open **Actions → Deploy to GitHub Pages → Run workflow**, or push to `main`.
+4. For `/studio`, add `https://<username>.github.io` to Sanity **API → CORS origins** (with **Allow credentials**).
+
+Pages are static, so changes published in Sanity appear after the next build. The workflow rebuilds every hour, and you can run it by hand for an instant update. GitHub pauses hourly runs after 60 days without repository activity; re-enable them from the **Actions** tab.
+
 ## Notes for the owner
 
 - Each gallery photo has an optional **Photo type** (Mandap, Stage, Entrance, Haldi & Mehendi, Corporate). It powers the filters on Our Work. Photos without a type use the event's category.

@@ -1,5 +1,5 @@
 import { createClient } from 'next-sanity';
-import { apiVersion, dataset, hasSanity, projectId } from '../env';
+import { apiVersion, dataset, hasSanity, isStaticExport, projectId } from '../env';
 
 export const client = hasSanity
   ? createClient({ projectId, dataset, apiVersion, useCdn: true })
@@ -20,6 +20,9 @@ export async function sanityFetch<T>(
     const data = await client.fetch<T>(query, params, { next: { revalidate: 60 } });
     return data ?? fallback;
   } catch (error) {
+    // A static build is published as is, so fail it and keep the last good site online
+    // instead of replacing real content with the samples.
+    if (isStaticExport) throw error;
     console.error('[sanity] Fetch failed, using fallback content:', error);
     return fallback;
   }
