@@ -86,34 +86,36 @@ export default function WorkExplorer({ events }: { events: EventDiary[] }) {
         {filteredEvents.length === 0 && <p className="mt-6 text-ink/70">No events match “{filter}” yet. Try another category.</p>}
       </section>
 
-      <section className="border-t border-ink/10 bg-sand/60 py-16 md:py-24" aria-labelledby="photos-heading">
-        <div className="container-x">
-          <h2 id="photos-heading" className="heading-lg">
-            Photo gallery
-          </h2>
-          <p className="mt-3 text-ink/70">
-            {filteredPhotos.length} {filteredPhotos.length === 1 ? 'photo' : 'photos'}
-            {filter !== 'All' ? ` in ${filter}` : ''}. Tap any photo to enlarge it.
-          </p>
-          <div className="mt-10">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={filter}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.3, ease: EASE }}
-              >
-                {filteredPhotos.length > 0 ? (
-                  <GalleryGrid photos={filteredPhotos} linkToEvent />
-                ) : (
-                  <p className="text-ink/70">No photos in this category yet.</p>
-                )}
-              </motion.div>
-            </AnimatePresence>
+      {photos.length > 0 && (
+        <section className="border-t border-ink/10 bg-sand/60 py-16 md:py-24" aria-labelledby="photos-heading">
+          <div className="container-x">
+            <h2 id="photos-heading" className="heading-lg">
+              Photo gallery
+            </h2>
+            <p className="mt-3 text-ink/70">
+              {filteredPhotos.length} {filteredPhotos.length === 1 ? 'photo' : 'photos'}
+              {filter !== 'All' ? ` in ${filter}` : ''}. Tap any photo to enlarge it.
+            </p>
+            <div className="mt-10">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={filter}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.3, ease: EASE }}
+                >
+                  {filteredPhotos.length > 0 ? (
+                    <GalleryGrid photos={filteredPhotos} linkToEvent />
+                  ) : (
+                    <p className="text-ink/70">No photos in this category yet.</p>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { apiVersion, dataset, isStaticExport, projectId } from './sanity/env';
 import { schemaTypes } from './sanity/schemaTypes';
 import { structure } from './sanity/structure';
 
-const SINGLETONS = ['siteSettings'];
+const SINGLETONS = ['siteSettings', 'siteImages'];
 const BLOCKED_ACTIONS = ['unpublish', 'delete', 'duplicate'];
 
 export default defineConfig({
@@ -20,11 +20,11 @@ export default defineConfig({
   plugins: [structureTool({ structure })],
   schema: {
     types: schemaTypes,
-    // Hide "Site Settings" from the global "Create new" menu: there is only ever one.
+    // Hide the one-off documents from the global "Create new" menu: there is only ever one of each.
     templates: (templates) => templates.filter(({ schemaType }) => !SINGLETONS.includes(schemaType)),
   },
   document: {
-    // The settings document can be edited and published, but never deleted or duplicated.
+    // These documents can be edited and published, but never deleted or duplicated.
     actions: (prev, { schemaType }) =>
       SINGLETONS.includes(schemaType)
         ? prev.filter(({ action }) => !(action && BLOCKED_ACTIONS.includes(action)))

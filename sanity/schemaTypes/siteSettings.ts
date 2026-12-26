@@ -72,9 +72,9 @@ export default defineType({
     }),
     defineField({
       name: 'serviceShowcase',
-      title: 'Service lookbook',
+      title: 'Extra lookbook photos',
       type: 'array',
-      description: 'Photos shown on Services & Packages. Add a stage, mandap, entrance, function and corporate setup.',
+      description: 'Optional extra cards, shown after the main lookbook photos on the Services page. The main photos are set in “Website Images”.',
       of: [
         defineArrayMember({
           type: 'object',

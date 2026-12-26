@@ -91,7 +91,7 @@ export default function Lightbox({ photos, index, onIndex, onClose, linkToEvent 
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.4, ease: EASE }}
         >
-          <Media image={photo.image} alt={photo.alt} seed={photo.seed} fit="contain" sizes="100vw" priority />
+          <Media image={photo.image} alt={photo.alt} fit="contain" sizes="100vw" priority />
         </motion.div>
         {total > 1 && (
           <>

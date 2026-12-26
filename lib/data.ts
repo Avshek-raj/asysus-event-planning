@@ -5,9 +5,12 @@ import {
   eventSlugsQuery,
   featuredEventsQuery,
   settingsQuery,
+  siteImagesQuery,
 } from '@/sanity/lib/queries';
 import { fallbackEvents, fallbackSettings } from './fallback';
-import type { EventDiary, SiteSettings } from './types';
+import { LOOKBOOK_SLOTS } from './lookbook';
+import { hasPhoto } from './photos';
+import type { EventDiary, ServiceShowcaseItem, SiteImages, SiteSettings } from './types';
 
 /** Settings from Sanity, with any empty field filled in from the built-in defaults. */
 export async function getSettings(): Promise<SiteSettings> {
@@ -22,6 +25,21 @@ export async function getSettings(): Promise<SiteSettings> {
     if (!isEmpty) target[key] = value;
   }
   return merged;
+}
+
+export async function getSiteImages(): Promise<SiteImages> {
+  return sanityFetch<SiteImages>(siteImagesQuery, {}, {});
+}
+
+/** Services lookbook cards: the fixed ones first, then any extras. Cards without a photo are left out. */
+export async function getLookbook(settings: SiteSettings): Promise<ServiceShowcaseItem[]> {
+  const images = await getSiteImages();
+  const fixed: ServiceShowcaseItem[] = LOOKBOOK_SLOTS.map(({ field, ...card }) => ({
+    ...card,
+    _key: field,
+    image: images[field],
+  }));
+  return [...fixed, ...settings.serviceShowcase].filter((item) => hasPhoto(item.image));
 }
 
 export async function getAllEvents(): Promise<EventDiary[]> {

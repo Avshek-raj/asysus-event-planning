@@ -46,6 +46,12 @@ With no Sanity project ID set, the site runs on built-in sample content.
 
 Changes appear on the website within about a minute.
 
+### Changing photos
+
+- **Website Images** has one upload box per page photo: the homepage opening photo, the About page photo and each Services lookbook card.
+- **Planned Events & Portfolio** holds each event's own cover photo and gallery.
+- A photo spot with nothing uploaded is hidden. Only the homepage opening photo has a stand-in: the first homepage event's photo.
+
 ## 3. Consultation form (free)
 
 Pick one and put it in `.env.local`:

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Flower2, MessageCircle, X } from 'lucide-react';
+import { MessageCircle, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import ButtonLink from '@/components/motion/ButtonLink';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
@@ -17,12 +17,11 @@ interface SetupGalleryProps {
   whatsappNumber: string;
 }
 
-const PLACEHOLDER_GRADIENTS = [
-  'linear-gradient(145deg, #3b2a21, #92400e)',
-  'linear-gradient(145deg, #1c1917, #b45309)',
-  'linear-gradient(145deg, #d8c2a3, #92400e)',
-  'linear-gradient(145deg, #5b3a29, #d9b27a)',
-];
+/** Keeps one or two photos from sitting beside empty columns. */
+function gridColumns(count: number): string {
+  if (count === 1) return 'max-w-2xl';
+  return count === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+}
 
 function packageLabel(tag?: string | null): string | null {
   if (!tag) return null;
@@ -56,7 +55,7 @@ export default function SetupGallery({ items, whatsappNumber }: SetupGalleryProp
 
   return (
     <>
-      <StaggerGrid className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <StaggerGrid className={`mt-10 grid gap-6 ${gridColumns(items.length)}`}>
         {items.map((photo, index) => {
           const label = badgeFor(photo);
           const alt = photo.image?.alt || photo.title;
@@ -70,7 +69,7 @@ export default function SetupGallery({ items, whatsappNumber }: SetupGalleryProp
                 onClick={() => setSelectedIndex(index)}
               >
                 <span className="relative block aspect-[4/3]">
-                  {photo.image?.asset ? (
+                  {photo.image?.asset && (
                     <Image
                       src={urlFor(photo.image).width(1600).auto('format').url()}
                       alt={alt}
@@ -79,14 +78,6 @@ export default function SetupGallery({ items, whatsappNumber }: SetupGalleryProp
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                       style={{ objectPosition: hotspotPosition(photo.image) }}
                     />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 flex items-center justify-center"
-                      style={{ backgroundImage: PLACEHOLDER_GRADIENTS[index % PLACEHOLDER_GRADIENTS.length] }}
-                    >
-                      <Flower2 className="h-9 w-9 text-ivory/55" strokeWidth={1.2} />
-                    </span>
                   )}
                   {label && (
                     <span className="absolute left-3 top-3 rounded-full border border-ivory/60 bg-ink/60 px-3 py-1 text-[0.7rem] font-medium tracking-wide text-ivory backdrop-blur-sm">
@@ -136,7 +127,7 @@ export default function SetupGallery({ items, whatsappNumber }: SetupGalleryProp
               className="relative mx-auto min-h-[45vh] w-full max-w-6xl flex-1 px-4"
               onClick={(event) => event.stopPropagation()}
             >
-              {selectedPhoto.image?.asset ? (
+              {selectedPhoto.image?.asset && (
                 <Image
                   src={urlFor(selectedPhoto.image).width(2000).auto('format').url()}
                   alt={selectedPhoto.image.alt || selectedPhoto.title}
@@ -146,18 +137,6 @@ export default function SetupGallery({ items, whatsappNumber }: SetupGalleryProp
                   style={{ objectPosition: hotspotPosition(selectedPhoto.image) }}
                   priority
                 />
-              ) : (
-                <div
-                  className="absolute inset-4 flex items-center justify-center rounded-xl"
-                  style={{
-                    backgroundImage:
-                      PLACEHOLDER_GRADIENTS[(selectedIndex ?? 0) % PLACEHOLDER_GRADIENTS.length],
-                  }}
-                  role="img"
-                  aria-label={selectedPhoto.image?.alt || selectedPhoto.title}
-                >
-                  <Flower2 aria-hidden className="h-16 w-16 text-ivory/55" strokeWidth={1.1} />
-                </div>
               )}
             </div>
             <div className="mx-auto w-full max-w-3xl px-5 py-6 text-center" onClick={(event) => event.stopPropagation()}>

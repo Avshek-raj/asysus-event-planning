@@ -5,7 +5,7 @@ import ButtonLink from '@/components/motion/ButtonLink';
 import Reveal from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import SetupGallery from '@/components/SetupGallery';
-import { getSettings } from '@/lib/data';
+import { getLookbook, getSettings } from '@/lib/data';
 import { formatNPR, waLink } from '@/lib/utils';
 
 export const revalidate = 60;
@@ -32,6 +32,7 @@ const PRIVATE_EVENTS = [
 
 export default async function ServicesPage() {
   const settings = await getSettings();
+  const lookbook = await getLookbook(settings);
 
   return (
     <>
@@ -46,19 +47,21 @@ export default async function ServicesPage() {
         </Reveal>
       </header>
 
-      <section className="section container-x" aria-labelledby="lookbook-heading">
-        <Reveal>
-          <p className="kicker">The lookbook</p>
-          <h2 id="lookbook-heading" className="heading-lg mt-2 max-w-2xl">See how your celebration could feel.</h2>
-          <p className="lede mt-4">
-            Browse ceremony, floral, entrance and event setups. Open a photo to ask us about creating something similar.
-          </p>
-        </Reveal>
-        <SetupGallery
-          items={settings.serviceShowcase}
-          whatsappNumber={settings.whatsappNumber}
-        />
-      </section>
+      {lookbook.length > 0 && (
+        <section className="section container-x" aria-labelledby="lookbook-heading">
+          <Reveal>
+            <p className="kicker">The lookbook</p>
+            <h2 id="lookbook-heading" className="heading-lg mt-2 max-w-2xl">See how your celebration could feel.</h2>
+            <p className="lede mt-4">
+              Browse ceremony, floral, entrance and event setups. Open a photo to ask us about creating something similar.
+            </p>
+          </Reveal>
+          <SetupGallery
+            items={lookbook}
+            whatsappNumber={settings.whatsappNumber}
+          />
+        </section>
+      )}
 
       <section className="section container-x" aria-labelledby="functions-heading">
         <Reveal>

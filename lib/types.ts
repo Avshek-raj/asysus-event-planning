@@ -1,3 +1,5 @@
+import type { LookbookField } from './lookbook';
+
 export interface SanityImage {
   _key?: string;
   asset?: { _ref: string; _type?: string } | null;
@@ -6,6 +8,9 @@ export interface SanityImage {
   alt?: string | null;
   tag?: string | null;
 }
+
+/** One-off page photos set under "Website Images" in the Studio. */
+export type SiteImages = Partial<Record<'homeHero' | 'aboutStory' | LookbookField, SanityImage | null>>;
 
 export type EventCategory = 'Wedding' | 'Mandap & Stage' | 'Haldi & Mehendi' | 'Corporate & Private';
 
@@ -66,10 +71,9 @@ export interface SiteSettings {
 
 export interface Photo {
   id: string;
-  image?: SanityImage | null;
+  image: SanityImage;
   alt: string;
   tags: string[];
   eventTitle: string;
   eventSlug: string;
-  seed: string;
 }
