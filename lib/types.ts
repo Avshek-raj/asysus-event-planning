@@ -10,7 +10,8 @@ export interface SanityImage {
 }
 
 /** One-off page photos set under "Website Images" in the Studio. */
-export type SiteImages = Partial<Record<'homeHero' | 'aboutStory' | LookbookField, SanityImage | null>>;
+export type SiteImages = Partial<Record<'homeHero' | 'aboutStory' | LookbookField, SanityImage | null>> &
+  Partial<Record<`${LookbookField}More`, SanityImage[] | null>>;
 
 export type EventCategory = 'Wedding' | 'Mandap & Stage' | 'Haldi & Mehendi' | 'Corporate & Private';
 
@@ -38,15 +39,19 @@ export interface PackageTier {
   highlighted?: boolean | null;
 }
 
-export type PackageTag = 'Essential' | 'Signature' | 'Luxury' | 'Custom';
-
 export interface ServiceShowcaseItem {
   _key?: string;
   title: string;
   description?: string | null;
   image?: SanityImage | null;
-  packageTag?: PackageTag | null;
-  startingPriceHint?: string | null;
+}
+
+/** A Services lookbook card with every photo shown when it is opened; the first one is on the card. */
+export interface LookbookCard {
+  id: string;
+  title: string;
+  description?: string | null;
+  photos: Pick<Photo, 'id' | 'image' | 'alt'>[];
 }
 
 export interface Testimonial {
@@ -74,6 +79,7 @@ export interface Photo {
   image: SanityImage;
   alt: string;
   tags: string[];
+  category?: EventCategory | null;
   eventTitle: string;
   eventSlug: string;
 }

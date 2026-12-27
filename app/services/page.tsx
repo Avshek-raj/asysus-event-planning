@@ -53,11 +53,11 @@ export default async function ServicesPage() {
             <p className="kicker">The lookbook</p>
             <h2 id="lookbook-heading" className="heading-lg mt-2 max-w-2xl">See how your celebration could feel.</h2>
             <p className="lede mt-4">
-              Browse ceremony, floral, entrance and event setups. Open a photo to ask us about creating something similar.
+              Browse ceremony, floral, entrance and event setups. Open one to see more photos and ask us about creating something similar.
             </p>
           </Reveal>
           <SetupGallery
-            items={lookbook}
+            cards={lookbook}
             whatsappNumber={settings.whatsappNumber}
           />
         </section>

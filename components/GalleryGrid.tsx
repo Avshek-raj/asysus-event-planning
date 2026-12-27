@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Media from './Media';
@@ -62,7 +63,20 @@ export default function GalleryGrid({ photos, linkToEvent = false, pageSize = 18
             index={active}
             onIndex={setActive}
             onClose={() => setActive(null)}
-            linkToEvent={linkToEvent}
+            label={photos[active].eventTitle}
+            caption={
+              <>
+                <p className="font-serif text-xl">{photos[active].eventTitle}</p>
+                {linkToEvent && (
+                  <Link
+                    href={`/work/${photos[active].eventSlug}`}
+                    className="mt-1 inline-block text-sm text-ivory/80 underline underline-offset-4 hover:text-white"
+                  >
+                    View this event
+                  </Link>
+                )}
+              </>
+            }
           />
         )}
       </AnimatePresence>

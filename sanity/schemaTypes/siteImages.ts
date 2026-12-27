@@ -1,6 +1,7 @@
 import { ImageIcon } from '@sanity/icons/Image';
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 import { LOOKBOOK_SLOTS } from '@/lib/lookbook';
+import PhotoArrayInput from '../components/PhotoArrayInput';
 
 const altField = defineField({
   name: 'alt',
@@ -20,7 +21,7 @@ export default defineType({
     {
       name: 'services',
       title: 'Services page: lookbook',
-      description: 'One photo per card. A card only appears on the website once it has a photo.',
+      description: 'A card only appears on the website once it has a photo. Clicking a card shows its “more photos”, plus matching photos from Planned Events.',
     },
   ],
   fields: [
@@ -42,7 +43,7 @@ export default defineType({
       options: { hotspot: true },
       fields: [altField],
     }),
-    ...LOOKBOOK_SLOTS.map((slot) =>
+    ...LOOKBOOK_SLOTS.flatMap((slot) => [
       defineField({
         name: slot.field,
         title: slot.title,
@@ -52,7 +53,17 @@ export default defineType({
         options: { hotspot: true },
         fields: [altField],
       }),
-    ),
+      defineField({
+        name: `${slot.field}More`,
+        title: `${slot.title}: more photos (optional)`,
+        type: 'array',
+        fieldset: 'services',
+        description: `Shown when a visitor clicks the “${slot.title}” card.`,
+        options: { layout: 'grid' },
+        components: { input: PhotoArrayInput },
+        of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [altField] })],
+      }),
+    ]),
   ],
   preview: {
     select: { media: 'homeHero' },

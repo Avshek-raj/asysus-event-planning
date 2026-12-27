@@ -50,6 +50,8 @@ Changes appear on the website within about a minute.
 
 - **Website Images** has one upload box per page photo: the homepage opening photo, the About page photo and each Services lookbook card.
 - **Planned Events & Portfolio** holds each event's own cover photo and gallery.
+- Galleries have an **Upload photos** button that takes many files at once.
+- Clicking a Services lookbook card shows its “more photos”, plus event photos with the matching **Photo type** (for Wedding Functions: every photo from events in the Wedding category).
 - A photo spot with nothing uploaded is hidden. Only the homepage opening photo has a stand-in: the first homepage event's photo.
 
 ## 3. Consultation form (free)

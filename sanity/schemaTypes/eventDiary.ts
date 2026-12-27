@@ -1,5 +1,6 @@
 import { ImagesIcon } from '@sanity/icons/Images';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import PhotoArrayInput from '../components/PhotoArrayInput';
 
 export const EVENT_CATEGORIES = ['Wedding', 'Mandap & Stage', 'Haldi & Mehendi', 'Corporate & Private'];
 
@@ -66,8 +67,9 @@ export default defineType({
       name: 'gallery',
       title: 'Photo gallery',
       type: 'array',
-      description: 'Drag and drop many photos at once. Optionally set a “Photo type” so each photo appears under the right filter on the Our Work page.',
+      description: 'Click “Upload photos” and select many at once, or drag them in. Every photo appears on the event’s page. Optionally set a “Photo type” so each photo appears under the right filter on the Our Work page and in the Services lookbook.',
       options: { layout: 'grid' },
+      components: { input: PhotoArrayInput },
       of: [
         defineArrayMember({
           type: 'image',

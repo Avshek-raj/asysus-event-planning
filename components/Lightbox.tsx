@@ -1,26 +1,35 @@
 'use client';
 
-import Link from 'next/link';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Media from './Media';
 import { EASE } from './motion/ease';
+import { urlFor } from '@/sanity/lib/image';
 import type { Photo } from '@/lib/types';
 
 interface LightboxProps {
-  photos: Photo[];
+  photos: Pick<Photo, 'id' | 'image' | 'alt'>[];
   index: number;
   onIndex: (index: number) => void;
   onClose: () => void;
-  linkToEvent?: boolean;
+  /** Names the dialog for screen readers. */
+  label: string;
+  caption: ReactNode;
+  /** Shows a strip of every photo under the large one. */
+  thumbnails?: boolean;
 }
 
-export default function Lightbox({ photos, index, onIndex, onClose, linkToEvent = false }: LightboxProps) {
+export default function Lightbox({ photos, index, onIndex, onClose, label, caption, thumbnails = false }: LightboxProps) {
   const photo = photos[index];
   const touchStartX = useRef<number | null>(null);
   const total = photos.length;
+  const activeThumb = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    activeThumb.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [index]);
 
   const prev = useCallback(() => onIndex((index - 1 + total) % total), [index, total, onIndex]);
   const next = useCallback(() => onIndex((index + 1) % total), [index, total, onIndex]);
@@ -47,7 +56,7 @@ export default function Lightbox({ photos, index, onIndex, onClose, linkToEvent 
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${total}: ${photo.eventTitle}`}
+      aria-label={`Photo ${index + 1} of ${total}: ${label}`}
       className="fixed inset-0 z-[60] flex flex-col bg-ink/95 text-ivory"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -115,13 +124,34 @@ export default function Lightbox({ photos, index, onIndex, onClose, linkToEvent 
         )}
       </div>
 
+      {thumbnails && total > 1 && (
+        <div className="mx-auto mt-3 flex max-w-full gap-2 overflow-x-auto px-4 py-1" onClick={(e) => e.stopPropagation()}>
+          {photos.map((item, i) => (
+            <button
+              key={item.id}
+              ref={i === index ? activeThumb : undefined}
+              type="button"
+              onClick={() => onIndex(i)}
+              aria-label={`Show photo ${i + 1} of ${total}`}
+              aria-current={i === index ? 'true' : undefined}
+              className={`h-14 w-14 shrink-0 overflow-hidden rounded-md transition-opacity md:h-16 md:w-16 ${
+                i === index ? 'ring-2 ring-ivory' : 'opacity-60 hover:opacity-100'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- already resized by Sanity */}
+              <img
+                src={urlFor(item.image).width(160).height(160).fit('crop').auto('format').url()}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="px-4 py-4 text-center" onClick={(e) => e.stopPropagation()}>
-        <p className="font-serif text-xl">{photo.eventTitle}</p>
-        {linkToEvent && (
-          <Link href={`/work/${photo.eventSlug}`} className="mt-1 inline-block text-sm text-ivory/80 underline underline-offset-4 hover:text-white">
-            View this event
-          </Link>
-        )}
+        {caption}
       </div>
     </motion.div>,
     document.body,

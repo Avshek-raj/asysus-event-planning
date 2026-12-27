@@ -90,28 +90,9 @@ export default defineType({
               options: { hotspot: true },
               fields: [defineField({ name: 'alt', title: 'Alt text', type: 'string' })],
             }),
-            defineField({
-              name: 'packageTag',
-              title: 'Package tag',
-              type: 'string',
-              options: {
-                list: ['Essential', 'Signature', 'Luxury', 'Custom'].map((value) => ({ title: value, value })),
-              },
-            }),
-            defineField({
-              name: 'startingPriceHint',
-              title: 'Starting price hint',
-              type: 'string',
-              description: 'Optional. Example: From NPR 65,000',
-            }),
           ],
           preview: {
-            select: { title: 'title', subtitle: 'packageTag', media: 'image' },
-            prepare: ({ title, subtitle, media }) => ({
-              title,
-              subtitle: subtitle ? `${subtitle} package` : 'Custom setup',
-              media,
-            }),
+            select: { title: 'title', media: 'image' },
           },
         }),
       ],

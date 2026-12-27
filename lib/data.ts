@@ -9,8 +9,8 @@ import {
 } from '@/sanity/lib/queries';
 import { fallbackEvents, fallbackSettings } from './fallback';
 import { LOOKBOOK_SLOTS } from './lookbook';
-import { hasPhoto } from './photos';
-import type { EventDiary, ServiceShowcaseItem, SiteImages, SiteSettings } from './types';
+import { buildPhotos, hasPhoto, uniquePhotos } from './photos';
+import type { EventDiary, LookbookCard, SanityImage, SiteImages, SiteSettings } from './types';
 
 /** Settings from Sanity, with any empty field filled in from the built-in defaults. */
 export async function getSettings(): Promise<SiteSettings> {
@@ -31,15 +31,39 @@ export async function getSiteImages(): Promise<SiteImages> {
   return sanityFetch<SiteImages>(siteImagesQuery, {}, {});
 }
 
-/** Services lookbook cards: the fixed ones first, then any extras. Cards without a photo are left out. */
-export async function getLookbook(settings: SiteSettings): Promise<ServiceShowcaseItem[]> {
-  const images = await getSiteImages();
-  const fixed: ServiceShowcaseItem[] = LOOKBOOK_SLOTS.map(({ field, ...card }) => ({
-    ...card,
-    _key: field,
-    image: images[field],
-  }));
-  return [...fixed, ...settings.serviceShowcase].filter((item) => hasPhoto(item.image));
+/**
+ * Services lookbook cards: the fixed ones first, then any extras. Cards without a photo are left out.
+ * Opening a card shows its own photos followed by matching photos from events.
+ */
+export async function getLookbook(settings: SiteSettings): Promise<LookbookCard[]> {
+  const [images, events] = await Promise.all([getSiteImages(), getAllEvents()]);
+  const eventPhotos = buildPhotos(events);
+
+  const fixed = LOOKBOOK_SLOTS.flatMap(({ field, title, description, related }): LookbookCard[] => {
+    const cover = images[field];
+    if (!hasPhoto(cover)) return [];
+    const own = [cover, ...(images[`${field}More`] ?? []).filter(hasPhoto)].map((image: SanityImage, index) => ({
+      id: `${field}-${image._key ?? index}`,
+      image,
+      alt: image.alt || title,
+    }));
+    const matching = eventPhotos
+      .filter(
+        (photo) =>
+          ('category' in related && photo.category === related.category) ||
+          ('tag' in related && photo.tags.includes(related.tag)),
+      )
+      .map(({ id, image, alt }) => ({ id, image, alt }));
+    return [{ id: field, title, description, photos: uniquePhotos([...own, ...matching]) }];
+  });
+
+  const extras = settings.serviceShowcase.flatMap(({ _key, title, description, image }, index): LookbookCard[] => {
+    if (!hasPhoto(image)) return [];
+    const id = _key ?? `extra-${index}`;
+    return [{ id, title, description, photos: [{ id, image, alt: image.alt || title }] }];
+  });
+
+  return [...fixed, ...extras];
 }
 
 export async function getAllEvents(): Promise<EventDiary[]> {
