@@ -11,7 +11,7 @@ import { EASE } from './motion/ease';
 import type { SiteLogo } from '@/lib/types';
 import { NAV_LINKS } from '@/lib/utils';
 
-export default function Navbar({ agencyName, logo }: { agencyName: string; logo: SiteLogo }) {
+export default function Navbar({ agencyName, logo }: { agencyName: string; logo: SiteLogo | null }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -71,13 +71,17 @@ export default function Navbar({ agencyName, logo }: { agencyName: string; logo:
       <div className={`container-x flex h-16 items-center justify-between transition-colors duration-300 ${solid ? 'text-ink' : 'text-ivory'}`}>
         {/* On the homepage the light and dark logos cross-fade as the bar turns solid. */}
         <Link href="/" className="relative block shrink-0">
-          <span aria-hidden={!solid} className={`block transition-opacity duration-300 ${solid ? 'opacity-100' : 'opacity-0'}`}>
+          {isHome && logo ? (
+            <>
+              <span aria-hidden={!solid} className={`block transition-opacity duration-300 ${solid ? 'opacity-100' : 'opacity-0'}`}>
+                <Logo logo={logo} name={agencyName} />
+              </span>
+              <span aria-hidden={solid} className={`absolute inset-0 transition-opacity duration-300 ${solid ? 'opacity-0' : 'opacity-100'}`}>
+                <Logo logo={logo} name={agencyName} onDark />
+              </span>
+            </>
+          ) : (
             <Logo logo={logo} name={agencyName} />
-          </span>
-          {isHome && (
-            <span aria-hidden={solid} className={`absolute inset-0 transition-opacity duration-300 ${solid ? 'opacity-0' : 'opacity-100'}`}>
-              <Logo logo={logo} name={agencyName} onDark />
-            </span>
           )}
         </Link>
 
