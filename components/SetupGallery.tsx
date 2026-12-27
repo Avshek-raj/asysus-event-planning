@@ -6,7 +6,7 @@ import { Images, MessageCircle } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import Lightbox from '@/components/Lightbox';
 import ButtonLink from '@/components/motion/ButtonLink';
-import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
+import { PhotoZoom, StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import type { LookbookCard } from '@/lib/types';
 import { waLink } from '@/lib/utils';
 import { hotspotPosition, urlFor } from '@/sanity/lib/image';
@@ -44,14 +44,16 @@ export default function SetupGallery({ cards, whatsappNumber }: SetupGalleryProp
                 onClick={() => setOpen({ card, index: 0 })}
               >
                 <span className="relative block aspect-[4/3]">
-                  <Image
-                    src={urlFor(cover.image).width(1600).auto('format').url()}
-                    alt={cover.alt}
-                    fill
-                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    style={{ objectPosition: hotspotPosition(cover.image) }}
-                  />
+                  <PhotoZoom>
+                    <Image
+                      src={urlFor(cover.image).width(1600).auto('format').url()}
+                      alt={cover.alt}
+                      fill
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      style={{ objectPosition: hotspotPosition(cover.image) }}
+                    />
+                  </PhotoZoom>
                   {count > 1 && (
                     <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium text-ivory backdrop-blur-sm">
                       <Images aria-hidden className="h-3.5 w-3.5" /> {count} photos

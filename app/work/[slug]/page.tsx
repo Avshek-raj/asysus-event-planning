@@ -6,6 +6,7 @@ import EventCard from '@/components/EventCard';
 import GalleryGrid from '@/components/GalleryGrid';
 import Media from '@/components/Media';
 import ButtonLink from '@/components/motion/ButtonLink';
+import Parallax from '@/components/motion/Parallax';
 import Reveal from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import { getAllEvents, getEventBySlug, getEventSlugs, getSettings } from '@/lib/data';
@@ -76,12 +77,14 @@ export default async function EventPage({ params }: PageProps) {
       {cover && (
         <Reveal className="container-x" delay={0.1}>
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sand md:aspect-[16/8]">
-            <Media
-              image={cover}
-              alt={`${event.title} cover photo`}
-              priority
-              sizes="(min-width: 1152px) 1100px, 100vw"
-            />
+            <Parallax>
+              <Media
+                image={cover}
+                alt={`${event.title} cover photo`}
+                priority
+                sizes="(min-width: 1152px) 1100px, 100vw"
+              />
+            </Parallax>
           </div>
         </Reveal>
       )}
@@ -99,10 +102,10 @@ export default async function EventPage({ params }: PageProps) {
         <section className="container-x section" aria-labelledby="gallery-heading">
           <Reveal>
             <h2 id="gallery-heading" className="heading-lg">Gallery</h2>
-            <div className="mt-10">
-              <GalleryGrid photos={photos} />
-            </div>
           </Reveal>
+          <div className="mt-10">
+            <GalleryGrid photos={photos} />
+          </div>
         </section>
       )}
 

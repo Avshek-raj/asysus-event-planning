@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Media from './Media';
 import HoverZoom from './motion/HoverZoom';
+import { PhotoZoom } from './motion/StaggerGrid';
 import { eventPhoto } from '@/lib/photos';
 import { formatDate } from '@/lib/utils';
 import type { EventDiary } from '@/lib/types';
@@ -15,12 +16,14 @@ export default function EventCard({ event, priority = false }: { event: EventDia
       {photo && (
         <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-sand ring-bronze-600 group-focus-visible:ring-2">
           <HoverZoom>
-            <Media
-              image={photo}
-              alt={`${event.title}${event.venue ? ` at ${event.venue}` : ''}`}
-              priority={priority}
-              sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
-            />
+            <PhotoZoom>
+              <Media
+                image={photo}
+                alt={`${event.title}${event.venue ? ` at ${event.venue}` : ''}`}
+                priority={priority}
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
+              />
+            </PhotoZoom>
           </HoverZoom>
         </div>
       )}

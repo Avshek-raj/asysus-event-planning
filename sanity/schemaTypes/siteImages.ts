@@ -53,12 +53,23 @@ export default defineType({
     }),
     defineField({
       name: 'homeHero',
-      title: 'Large opening photo',
+      title: 'Opening photo',
       type: 'image',
       fieldset: 'home',
       description:
-        'The full-width photo behind the headline when the website opens. A wide photo works best. If empty, the first homepage event’s cover photo is used.',
+        'The first full-width photo behind the headline when the website opens. A wide photo works best. If empty, the first homepage event’s cover photo is used.',
       options: { hotspot: true },
+    }),
+    defineField({
+      name: 'homeHeroMore',
+      title: 'More opening photos (slideshow)',
+      type: 'array',
+      fieldset: 'home',
+      description:
+        'Add photos here to turn the opening photo into a slideshow. They play after the opening photo; drag to change the order. Three to six wide photos work best.',
+      options: { layout: 'grid' },
+      components: { input: PhotoArrayInput },
+      of: [defineArrayMember({ type: 'image', options: { hotspot: true } })],
     }),
     defineField({
       name: 'aboutStory',

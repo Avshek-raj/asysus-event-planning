@@ -1,42 +1,34 @@
 'use client';
 
 import { motion, type Variants } from 'motion/react';
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode, type RefObject } from 'react';
 import { EASE } from './ease';
-
-const containerVariants: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
+import { useTurn } from './useTurn';
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+  hidden: { opacity: 0, y: 56, scale: 0.94 },
+  show: (delay: number) => ({ opacity: 1, y: 0, scale: 1, transition: { duration: 0.9, delay, ease: EASE } }),
 };
 
-const containers = { div: motion.div, ul: motion.ul, ol: motion.ol, dl: motion.dl };
+const photoVariants: Variants = {
+  hidden: { scale: 1.25 },
+  show: (delay: number) => ({ scale: 1, transition: { duration: 1.6, delay, ease: EASE } }),
+};
+
+/** Passes an item's delay to its photo, so both start together. */
+const DelayContext = createContext(0);
+
 const items = { div: motion.div, li: motion.li, article: motion.article, figure: motion.figure };
 
 interface StaggerGridProps {
   children: ReactNode;
   className?: string;
-  as?: keyof typeof containers;
+  as?: 'div' | 'ul' | 'ol' | 'dl';
 }
 
-/** Container: reveals its StaggerItem children one after another (0.08s apart) on scroll. */
-export function StaggerGrid({ children, className, as = 'div' }: StaggerGridProps) {
-  const Tag = containers[as];
-  return (
-    <Tag
-      className={className}
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-    >
-      {children}
-    </Tag>
-  );
+/** Container for StaggerItems. */
+export function StaggerGrid({ children, className, as: Tag = 'div' }: StaggerGridProps) {
+  return <Tag className={className}>{children}</Tag>;
 }
 
 interface StaggerItemProps {
@@ -45,12 +37,30 @@ interface StaggerItemProps {
   as?: keyof typeof items;
 }
 
-/** Child of StaggerGrid. Use `as` to keep valid HTML (li inside ul, figure, article…). */
+/** Rises into place when scrolled into view, one item after another. `as` keeps the HTML valid (li inside ul…). */
 export function StaggerItem({ children, className, as = 'div' }: StaggerItemProps) {
+  const [ref, delay] = useTurn<HTMLElement>();
   const Tag = items[as];
   return (
-    <Tag className={className} variants={itemVariants}>
-      {children}
+    <Tag
+      ref={ref as RefObject<never>}
+      className={className}
+      variants={itemVariants}
+      custom={delay ?? 0}
+      initial="hidden"
+      animate={delay === null ? 'hidden' : 'show'}
+    >
+      <DelayContext.Provider value={delay ?? 0}>{children}</DelayContext.Provider>
     </Tag>
+  );
+}
+
+/** Put around a photo inside a StaggerItem: it settles from a close-up as the item appears. */
+export function PhotoZoom({ children }: { children: ReactNode }) {
+  const delay = useContext(DelayContext);
+  return (
+    <motion.div className="absolute inset-0" variants={photoVariants} custom={delay}>
+      {children}
+    </motion.div>
   );
 }
