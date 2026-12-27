@@ -54,7 +54,7 @@ export default function Navbar({ agencyName, logo }: { agencyName: string; logo:
   const desktopLinkClass = (href: string) => {
     const active = isActive(href);
     if (solid) return active ? 'text-bronze-700' : 'text-ink/80 hover:text-bronze-700';
-    return active ? 'text-ivory underline decoration-1 underline-offset-8' : 'text-ivory/80 hover:text-ivory';
+    return `text-ivory decoration-1 underline-offset-8 ${active ? 'underline' : 'hover:underline'}`;
   };
 
   return (

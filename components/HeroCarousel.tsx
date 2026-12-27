@@ -83,6 +83,8 @@ export default function HeroCarousel({ images, children }: { images: SanityImage
               );
             })}
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/30" />
+            {/* Keeps the menu readable over bright photos. */}
+            <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink/80 via-ink/50 to-transparent" />
           </>
         )}
       </div>
