@@ -4,20 +4,6 @@ import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { EASE } from './ease';
 
-/** Slow, subtle zoom-out for the hero background (1.06 → 1). */
-export function KenBurns({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ scale: 1.06 }}
-      animate={{ scale: 1 }}
-      transition={{ duration: 3, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 const tags = { div: motion.div, h1: motion.h1, p: motion.p };
 
 interface HeroItemProps {

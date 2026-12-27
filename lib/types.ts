@@ -21,7 +21,7 @@ export interface SiteLogo {
 
 /** One-off page photos set under "Website Images" in the Studio. */
 export type SiteImages = Partial<Record<'homeHero' | 'aboutStory' | LookbookField, SanityImage | null>> &
-  Partial<Record<`${LookbookField}More`, SanityImage[] | null>> &
+  Partial<Record<'homeHeroMore' | `${LookbookField}More`, SanityImage[] | null>> &
   Partial<Record<'logo' | 'logoLight' | 'browserIcon', LogoImage | null>>;
 
 export type EventCategory = 'Wedding' | 'Mandap & Stage' | 'Haldi & Mehendi' | 'Corporate & Private';
@@ -70,6 +70,8 @@ export interface Testimonial {
   clientName: string;
   eventType?: string | null;
   quote: string;
+  /** Optional photo of the client's event. */
+  photo?: SanityImage | null;
 }
 
 export interface SiteSettings {

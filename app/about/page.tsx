@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Check } from 'lucide-react';
 import ButtonLink from '@/components/motion/ButtonLink';
+import Parallax from '@/components/motion/Parallax';
 import Reveal from '@/components/motion/Reveal';
 import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import Media from '@/components/Media';
@@ -53,11 +54,13 @@ export default async function AboutPage() {
           {storyPhoto && (
             <Reveal>
               <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-t-full bg-sand">
-                <Media
-                  image={storyPhoto}
-                  alt={storyPhoto.alt || `${settings.agencyName} at work`}
-                  sizes="(min-width: 768px) 384px, 90vw"
-                />
+                <Parallax>
+                  <Media
+                    image={storyPhoto}
+                    alt={storyPhoto.alt || `${settings.agencyName} at work`}
+                    sizes="(min-width: 768px) 384px, 90vw"
+                  />
+                </Parallax>
               </div>
             </Reveal>
           )}

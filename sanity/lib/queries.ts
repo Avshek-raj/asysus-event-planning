@@ -23,12 +23,12 @@ export const settingsQuery = groq`*[_type == "siteSettings"][0]{
     _key, title, description,
     "image": image{ asset, hotspot, crop, alt }
   },
-  testimonials[]{ _key, clientName, eventType, quote }
+  testimonials[]{ _key, clientName, eventType, quote, photo }
 }`;
 
 export const siteImagesQuery = groq`*[_type == "siteImages"][0]{
   "logo": logo{ asset, crop, hotspot, "isOpaque": asset->metadata.isOpaque }, logoLight, browserIcon,
-  homeHero, aboutStory, ${LOOKBOOK_SLOTS.map((slot) => `${slot.field}, ${slot.field}More`).join(', ')}
+  homeHero, homeHeroMore, aboutStory, ${LOOKBOOK_SLOTS.map((slot) => `${slot.field}, ${slot.field}More`).join(', ')}
 }`;
 
 // Featured events first, then newest. Shows the latest 3 even if nothing is ticked "featured".

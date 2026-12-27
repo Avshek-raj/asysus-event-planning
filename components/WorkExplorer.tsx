@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import EventCard from './EventCard';
 import GalleryGrid from './GalleryGrid';
 import { EASE } from './motion/ease';
+import { StaggerItem } from './motion/StaggerGrid';
 import { buildPhotos } from '@/lib/photos';
 import { categoryTags, WORK_FILTERS, type WorkFilter } from '@/lib/utils';
 import type { EventDiary } from '@/lib/types';
@@ -78,7 +79,9 @@ export default function WorkExplorer({ events }: { events: EventDiary[] }) {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.45, ease: EASE }}
               >
-                <EventCard event={event} />
+                <StaggerItem>
+                  <EventCard event={event} />
+                </StaggerItem>
               </motion.div>
             ))}
           </AnimatePresence>

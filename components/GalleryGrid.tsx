@@ -6,6 +6,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import Media from './Media';
 import Lightbox from './Lightbox';
 import HoverZoom from './motion/HoverZoom';
+import Parallax from './motion/Parallax';
+import { PhotoZoom, StaggerItem } from './motion/StaggerGrid';
 import type { Photo } from '@/lib/types';
 
 const ASPECTS = ['aspect-[4/5]', 'aspect-square', 'aspect-[3/4]', 'aspect-[5/4]'];
@@ -26,19 +28,24 @@ export default function GalleryGrid({ photos, linkToEvent = false, pageSize = 18
     <>
       <div className="columns-2 gap-3 md:columns-3">
         {photos.slice(0, visible).map((photo, index) => (
-          <button
-            key={photo.id}
-            type="button"
-            onClick={() => setActive(index)}
-            aria-label={`Open photo: ${photo.alt}`}
-            className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-md bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-600"
-          >
-            <div className={`relative ${ASPECTS[index % ASPECTS.length]}`}>
-              <HoverZoom>
-                <Media image={photo.image} alt={photo.alt} sizes="(min-width: 768px) 33vw, 50vw" />
-              </HoverZoom>
-            </div>
-          </button>
+          <StaggerItem key={photo.id} className="mb-3 break-inside-avoid">
+            <button
+              type="button"
+              onClick={() => setActive(index)}
+              aria-label={`Open photo: ${photo.alt}`}
+              className="group relative block w-full overflow-hidden rounded-md bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-600"
+            >
+              <div className={`relative ${ASPECTS[index % ASPECTS.length]}`}>
+                <HoverZoom>
+                  <PhotoZoom>
+                    <Parallax>
+                      <Media image={photo.image} alt={photo.alt} sizes="(min-width: 768px) 33vw, 50vw" />
+                    </Parallax>
+                  </PhotoZoom>
+                </HoverZoom>
+              </div>
+            </button>
+          </StaggerItem>
         ))}
       </div>
 

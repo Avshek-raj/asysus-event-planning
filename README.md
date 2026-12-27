@@ -48,7 +48,7 @@ Changes appear on the website within about a minute.
 
 ### Changing photos
 
-- **Website Images** holds the company logo (with optional light version and browser tab icon) and one upload box per page photo: the homepage opening photo, the About page photo and each Services lookbook card.
+- **Website Images** holds the company logo (with optional light version and browser tab icon) and one upload box per page photo: the homepage opening photos (add more for a slideshow), the About page photo and each Services lookbook card.
 - **Planned Events & Portfolio** holds each event's own cover photo and gallery.
 - Galleries have an **Upload photos** button that takes many files at once.
 - Clicking a Services lookbook card shows its “more photos”, plus event photos with the matching **Photo type** (for Wedding Functions: every photo from events in the Wedding category).
@@ -93,9 +93,11 @@ Pages are static, so changes published in Sanity appear after the next build. Th
 
 Built with `motion` (the current Framer Motion package). Everything lives in `components/motion/`:
 
-- `Reveal`: fade-up on scroll. `StaggerGrid` + `StaggerItem`: cards appear 0.08s apart.
+- `Reveal`: fade-up on scroll. `StaggerItem`: cards and photos appear one by one as they scroll into view (`useTurn` hands out the turns).
+- `PhotoZoom`: a photo settles from a close-up as its item appears. `Parallax`: a photo drifts inside its frame while scrolling.
+- `components/HeroCarousel`: the homepage opening slideshow.
 - `PageTransition` (used by `app/template.tsx`): soft fade and slide between pages.
-- `Hero` (`KenBurns`, `HeroItem`): the homepage opening sequence.
+- `Hero` (`HeroItem`): the homepage opening sequence.
 - `ButtonLink`, `HoverZoom`: button press feedback and gentle photo zoom.
 - `MotionProvider`: turns animations down automatically for visitors who enable "reduce motion".
 

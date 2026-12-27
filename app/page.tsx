@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { Briefcase, Flower2, Heart, MessageCircle, Quote } from 'lucide-react';
 import EventCard from '@/components/EventCard';
+import HeroCarousel from '@/components/HeroCarousel';
 import Media from '@/components/Media';
-import { HeroItem, KenBurns } from '@/components/motion/Hero';
+import { HeroItem } from '@/components/motion/Hero';
 import ButtonLink from '@/components/motion/ButtonLink';
 import Reveal from '@/components/motion/Reveal';
-import { StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
+import { PhotoZoom, StaggerGrid, StaggerItem } from '@/components/motion/StaggerGrid';
 import { getFeaturedEvents, getSettings, getSiteImages } from '@/lib/data';
-import { eventPhoto, hasPhoto } from '@/lib/photos';
+import { eventPhoto, hasPhoto, uniquePhotos } from '@/lib/photos';
 import { waLink } from '@/lib/utils';
 
 export const revalidate = 60;
@@ -40,23 +41,15 @@ const STEPS = [
 export default async function HomePage() {
   const [settings, events, images] = await Promise.all([getSettings(), getFeaturedEvents(), getSiteImages()]);
   // Set under "Website Images" in the Studio; until then, borrow the first event's photo.
-  const heroImage = hasPhoto(images.homeHero) ? images.homeHero : events.map(eventPhoto).find(hasPhoto);
+  const chosen = [images.homeHero, ...(images.homeHeroMore ?? [])].filter(hasPhoto).map((image) => ({ image }));
+  const heroImages = chosen.length
+    ? uniquePhotos(chosen).map(({ image }) => image)
+    : events.map(eventPhoto).filter(hasPhoto).slice(0, 1);
 
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-ink text-ivory md:items-center">
-        <KenBurns className="absolute inset-0 -z-10">
-          {heroImage ? (
-            <>
-              <Media image={heroImage} alt="" priority sizes="100vw" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/30" />
-            </>
-          ) : (
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(180,83,9,0.55),transparent_60%),radial-gradient(ellipse_at_10%_90%,rgba(146,64,14,0.35),transparent_55%)]" />
-          )}
-        </KenBurns>
-
+      <HeroCarousel images={heroImages}>
         <div className="container-x pb-16 pt-24 md:py-28">
           <HeroItem as="p" className="kicker !text-ivory/80">Wedding &amp; event planners, Kathmandu</HeroItem>
           <HeroItem as="h1" delay={0.1} className="heading-xl mt-4 max-w-3xl">
@@ -79,7 +72,7 @@ export default async function HomePage() {
             </ButtonLink>
           </HeroItem>
         </div>
-      </section>
+      </HeroCarousel>
 
       {/* Services */}
       <section className="section container-x" aria-labelledby="services-heading">
@@ -116,7 +109,7 @@ export default async function HomePage() {
           <StaggerGrid className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((event, index) => (
               <StaggerItem as="article" key={event._id}>
-                <EventCard event={event} priority={index === 0 && !heroImage} />
+                <EventCard event={event} priority={index === 0 && heroImages.length === 0} />
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -149,6 +142,17 @@ export default async function HomePage() {
           <StaggerGrid className="mt-12 grid gap-10 md:grid-cols-3">
             {settings.testimonials.slice(0, 3).map((t, index) => (
               <StaggerItem as="figure" key={t._key ?? index} className="flex flex-col">
+                {hasPhoto(t.photo) && (
+                  <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-xl bg-ivory/10">
+                    <PhotoZoom>
+                      <Media
+                        image={t.photo}
+                        alt={t.photo.alt || `${t.clientName}’s ${t.eventType || 'event'}`}
+                        sizes="(min-width: 768px) 360px, 90vw"
+                      />
+                    </PhotoZoom>
+                  </div>
+                )}
                 <Quote aria-hidden className="h-7 w-7 text-bronze-600" />
                 <blockquote className="mt-4 flex-1 font-serif text-xl leading-snug text-ivory/95">{t.quote}</blockquote>
                 <figcaption className="mt-5 border-t border-ivory/20 pt-4 text-sm">
