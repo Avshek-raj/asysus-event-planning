@@ -82,9 +82,11 @@ export default function HeroCarousel({ images, children }: { images: SanityImage
                 </motion.div>
               );
             })}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/30" />
-            {/* Keeps the menu readable over bright photos. */}
-            <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink/80 via-ink/50 to-transparent" />
+            {/* Shade only where there is text, so the rest of the photo stays bright: low on phones and tablets, left on wider screens. */}
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/60 via-75% to-transparent xl:hidden" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-ink/70 via-ink/60 via-55% to-transparent xl:block" />
+            {/* Behind the menu. */}
+            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/75 via-ink/50 to-transparent" />
           </>
         )}
       </div>
