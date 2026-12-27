@@ -6,7 +6,8 @@ import ChromeGate from '@/components/ChromeGate';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
-import { getSettings } from '@/lib/data';
+import { getSettings, getSiteImages } from '@/lib/data';
+import { resolveIcon, resolveLogo } from '@/lib/logo';
 import { SITE_URL } from '@/lib/utils';
 
 const serif = Cormorant_Garamond({
@@ -24,7 +25,8 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSettings();
+  const [settings, images] = await Promise.all([getSettings(), getSiteImages()]);
+  const icon = resolveIcon(images);
   const description = `${settings.agencyName}: wedding planning, floral and stage décor, and corporate events in Kathmandu, Nepal. ${settings.tagline}`;
   return {
     metadataBase: new URL(SITE_URL),
@@ -33,6 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${settings.agencyName}`,
     },
     description,
+    icons: icon ? { icon, apple: icon } : undefined,
     openGraph: {
       type: 'website',
       siteName: settings.agencyName,
@@ -50,18 +53,19 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, images] = await Promise.all([getSettings(), getSiteImages()]);
+  const logo = resolveLogo(images);
 
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <MotionProvider>
         <ChromeGate>
-          <Navbar agencyName={settings.agencyName} />
+          <Navbar agencyName={settings.agencyName} logo={logo} />
         </ChromeGate>
         <main>{children}</main>
         <ChromeGate>
-          <Footer settings={settings} />
+          <Footer settings={settings} logo={logo} />
           <WhatsAppFloat whatsappNumber={settings.whatsappNumber} agencyName={settings.agencyName} />
         </ChromeGate>
         </MotionProvider>

@@ -5,11 +5,13 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
+import Logo from './Logo';
 import ButtonLink from './motion/ButtonLink';
 import { EASE } from './motion/ease';
+import type { SiteLogo } from '@/lib/types';
 import { NAV_LINKS } from '@/lib/utils';
 
-export default function Navbar({ agencyName }: { agencyName: string }) {
+export default function Navbar({ agencyName, logo }: { agencyName: string; logo: SiteLogo }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -67,8 +69,16 @@ export default function Navbar({ agencyName }: { agencyName: string }) {
       />
 
       <div className={`container-x flex h-16 items-center justify-between transition-colors duration-300 ${solid ? 'text-ink' : 'text-ivory'}`}>
-        <Link href="/" className="font-serif text-2xl font-semibold tracking-tight">
-          {agencyName}
+        {/* On the homepage the light and dark logos cross-fade as the bar turns solid. */}
+        <Link href="/" className="relative block shrink-0">
+          <span aria-hidden={!solid} className={`block transition-opacity duration-300 ${solid ? 'opacity-100' : 'opacity-0'}`}>
+            <Logo logo={logo} name={agencyName} />
+          </span>
+          {isHome && (
+            <span aria-hidden={solid} className={`absolute inset-0 transition-opacity duration-300 ${solid ? 'opacity-0' : 'opacity-100'}`}>
+              <Logo logo={logo} name={agencyName} onDark />
+            </span>
+          )}
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
@@ -125,7 +135,7 @@ export default function Navbar({ agencyName }: { agencyName: string }) {
             transition={{ duration: 0.5, ease: EASE }}
           >
             <div className="flex h-12 items-center justify-between">
-              <span className="font-serif text-xl font-semibold">{agencyName}</span>
+              <Logo logo={logo} name={agencyName} />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
