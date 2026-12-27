@@ -34,10 +34,18 @@ export async function getSiteImages(): Promise<SiteImages> {
 /**
  * Services lookbook cards: the fixed ones first, then any extras. Cards without a photo are left out.
  * Opening a card shows its own photos followed by matching photos from events.
+ * An extra named after a fixed card, or its event category or tag ("Wedding"), joins that card instead of repeating it.
  */
 export async function getLookbook(settings: SiteSettings): Promise<LookbookCard[]> {
   const [images, events] = await Promise.all([getSiteImages(), getAllEvents()]);
   const eventPhotos = buildPhotos(events);
+
+  const extras = settings.serviceShowcase.flatMap(({ _key, title, description, image }, index): LookbookCard[] => {
+    if (!hasPhoto(image)) return [];
+    const id = _key ?? `extra-${index}`;
+    return [{ id, title, description, photos: [{ id, image, alt: image.alt || title }] }];
+  });
+  const joined = new Set<LookbookCard>();
 
   const fixed = LOOKBOOK_SLOTS.flatMap(({ field, title, description, related }): LookbookCard[] => {
     const cover = images[field];
@@ -47,6 +55,9 @@ export async function getLookbook(settings: SiteSettings): Promise<LookbookCard[
       image,
       alt: image.alt || title,
     }));
+    const names = [title, ...Object.values(related)].map((name) => name.toLowerCase());
+    const same = extras.filter((extra) => names.includes((extra.title ?? '').trim().toLowerCase()));
+    same.forEach((extra) => joined.add(extra));
     const matching = eventPhotos
       .filter(
         (photo) =>
@@ -54,16 +65,10 @@ export async function getLookbook(settings: SiteSettings): Promise<LookbookCard[
           ('tag' in related && photo.tags.includes(related.tag)),
       )
       .map(({ id, image, alt }) => ({ id, image, alt }));
-    return [{ id: field, title, description, photos: uniquePhotos([...own, ...matching]) }];
+    return [{ id: field, title, description, photos: uniquePhotos([...own, ...same.flatMap((extra) => extra.photos), ...matching]) }];
   });
 
-  const extras = settings.serviceShowcase.flatMap(({ _key, title, description, image }, index): LookbookCard[] => {
-    if (!hasPhoto(image)) return [];
-    const id = _key ?? `extra-${index}`;
-    return [{ id, title, description, photos: [{ id, image, alt: image.alt || title }] }];
-  });
-
-  return [...fixed, ...extras];
+  return [...fixed, ...extras.filter((extra) => !joined.has(extra))];
 }
 
 export async function getAllEvents(): Promise<EventDiary[]> {
