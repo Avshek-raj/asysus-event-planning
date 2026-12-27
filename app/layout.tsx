@@ -57,7 +57,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const logo = await resolveLogo(images);
 
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    // data-scroll-behavior: new pages open at the top at once. Gliding up there would play every scroll animation on the way.
+    <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <MotionProvider>
         <ChromeGate>
