@@ -51,11 +51,11 @@ export default async function HomePage() {
       {/* Hero */}
       <HeroCarousel images={heroImages}>
         <div className="container-x pb-16 pt-24 md:py-28">
-          <HeroItem as="p" className="kicker !text-ivory/80">Wedding &amp; event planners, Kathmandu</HeroItem>
+          <HeroItem as="p" className="kicker !text-ivory">Wedding &amp; event planners, Kathmandu</HeroItem>
           <HeroItem as="h1" delay={0.1} className="heading-xl mt-4 max-w-3xl">
             Your celebration, designed down to the last marigold.
           </HeroItem>
-          <HeroItem as="p" delay={0.2} className="mt-6 max-w-xl text-base leading-relaxed text-ivory/85 md:text-lg">
+          <HeroItem as="p" delay={0.2} className="mt-6 max-w-xl text-base leading-relaxed text-ivory md:text-lg">
             {settings.agencyName} plans weddings and events across the Kathmandu Valley, with floral, stage and mandap
             design handled by one team from first sketch to final guest.
           </HeroItem>
