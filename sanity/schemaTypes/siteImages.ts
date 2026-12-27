@@ -32,7 +32,7 @@ export default defineType({
       type: 'image',
       fieldset: 'brand',
       description:
-        'Shown in the menu bar. Use a PNG or SVG with a transparent background, and crop away empty space around it so it does not look small. If empty, the original Asysus logo is used.',
+        'Shown in the menu bar. Use a PNG or SVG with a transparent background, and crop away empty space around it so it does not look small. If empty, the agency name is shown as text.',
       options: { hotspot: true },
     }),
     defineField({
