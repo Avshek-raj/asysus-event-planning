@@ -13,7 +13,7 @@ const WIDTHS = [900, 1600, 2400];
 
 const slideUrl = (image: SanityImage, width: number) => urlFor(image).width(width).fit('max').auto('format').url();
 
-/** The homepage opening section: photos cross-fade behind the headline with a slow zoom. */
+/** The homepage opening section: photos cross-fade behind the headline. */
 export default function HeroCarousel({ images, children }: { images: SanityImage[]; children: ReactNode }) {
   const total = images.length;
   const reduced = usePrefersReducedMotion();
@@ -70,7 +70,7 @@ export default function HeroCarousel({ images, children }: { images: SanityImage
                   animate={{ opacity: active ? 1 : 0 }}
                   transition={{ duration: FADE_SECONDS, ease: 'easeInOut' }}
                 >
-                  <motion.img
+                  <img
                     src={slideUrl(image, 1600)}
                     srcSet={WIDTHS.map((width) => `${slideUrl(image, width)} ${width}w`).join(', ')}
                     sizes="max(100vw, 130vh)"
@@ -78,14 +78,6 @@ export default function HeroCarousel({ images, children }: { images: SanityImage
                     fetchPriority={i === 0 ? 'high' : 'auto'}
                     className="absolute inset-0 h-full w-full object-cover"
                     style={{ objectPosition: hotspotPosition(image) }}
-                    initial={{ scale: 1 }}
-                    animate={{ scale: active ? 1.1 : 1 }}
-                    // Zoom while showing; snap back only once fully faded out.
-                    transition={
-                      active
-                        ? { duration: SLIDE_SECONDS + FADE_SECONDS, ease: 'linear' }
-                        : { duration: 0, delay: FADE_SECONDS }
-                    }
                   />
                 </motion.div>
               );
