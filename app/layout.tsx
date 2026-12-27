@@ -54,7 +54,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [settings, images] = await Promise.all([getSettings(), getSiteImages()]);
-  const logo = resolveLogo(images);
+  const logo = await resolveLogo(images);
 
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
