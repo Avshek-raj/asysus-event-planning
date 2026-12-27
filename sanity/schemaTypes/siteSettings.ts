@@ -74,7 +74,7 @@ export default defineType({
       name: 'serviceShowcase',
       title: 'Extra lookbook photos',
       type: 'array',
-      description: 'Optional extra cards, shown after the main lookbook photos on the Services page. The main photos are set in “Website Images”.',
+      description: 'Optional extra cards for other services, shown after the main lookbook cards on the Services page. A card with the same name as a main one, such as “Wedding”, is added to that card instead. The main photos are set in “Website Images”.',
       of: [
         defineArrayMember({
           type: 'object',
