@@ -32,7 +32,7 @@ export default defineType({
       type: 'image',
       fieldset: 'brand',
       description:
-        'Shown in the menu bar. Use a PNG or SVG with a transparent background, and crop away empty space around it so it does not look small. If empty, the agency name is shown as text.',
+        'Shown in the menu bar. Use a PNG or SVG with a transparent background. Empty space around a PNG is removed automatically. If empty, the agency name is shown as text.',
       options: { hotspot: true },
     }),
     defineField({
@@ -40,7 +40,7 @@ export default defineType({
       title: 'Logo for dark backgrounds (optional)',
       type: 'image',
       fieldset: 'brand',
-      description: 'A light version for the footer and the top of the home page. If empty, your logo is shown in white there.',
+      description: 'A light version for the footer and the top of the home page. Use a PNG with a transparent background, or it shows as a box. If empty, your logo is shown in white there.',
       options: { hotspot: true },
     }),
     defineField({

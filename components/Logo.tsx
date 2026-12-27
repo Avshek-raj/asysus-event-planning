@@ -19,7 +19,7 @@ const TREATMENTS = {
   panel: 'rounded bg-white p-1',
 } as const;
 
-export default function Logo({ logo, name, onDark = false, className = 'h-10', textClassName = 'text-2xl' }: LogoProps) {
+export default function Logo({ logo, name, onDark = false, className = 'h-12', textClassName = 'text-2xl' }: LogoProps) {
   if (!logo) return <span className={`block font-serif font-semibold tracking-tight ${textClassName}`}>{name}</span>;
 
   const { src, treatment } = onDark ? logo.onDark : { src: logo.src, treatment: 'none' as const };
