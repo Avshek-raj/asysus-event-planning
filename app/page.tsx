@@ -45,6 +45,8 @@ export default async function HomePage() {
   const heroImages = chosen.length
     ? uniquePhotos(chosen).map(({ image }) => image)
     : events.map(eventPhoto).filter(hasPhoto).slice(0, 1);
+  const testimonials = settings.testimonials.slice(0, 3);
+  const someHavePhotos = testimonials.some((t) => hasPhoto(t.photo));
 
   return (
     <>
@@ -140,7 +142,7 @@ export default async function HomePage() {
             <h2 id="testimonials-heading" className="heading-lg max-w-2xl">Kind words from our clients</h2>
           </Reveal>
           <StaggerGrid className="mt-12 grid gap-10 md:grid-cols-3">
-            {settings.testimonials.slice(0, 3).map((t, index) => (
+            {testimonials.map((t, index) => (
               <StaggerItem as="figure" key={t._key ?? index} className="flex flex-col">
                 {hasPhoto(t.photo) && (
                   <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-xl bg-ivory/10">
@@ -153,8 +155,17 @@ export default async function HomePage() {
                     </PhotoZoom>
                   </div>
                 )}
-                <Quote aria-hidden className="h-7 w-7 text-bronze-600" />
-                <blockquote className="mt-4 flex-1 font-serif text-xl leading-snug text-ivory/95">{t.quote}</blockquote>
+                {/* Beside clients with photos, words alone fill a framed card, so no gap is left where a photo would be. */}
+                <div
+                  className={
+                    someHavePhotos && !hasPhoto(t.photo)
+                      ? 'flex flex-1 flex-col justify-center rounded-xl border border-ivory/15 bg-ivory/5 p-7 text-2xl lg:p-9 lg:text-3xl'
+                      : 'flex-1 text-xl'
+                  }
+                >
+                  <Quote aria-hidden className="h-7 w-7 shrink-0 text-bronze-600" />
+                  <blockquote className="mt-4 font-serif leading-snug text-ivory/95">{t.quote}</blockquote>
+                </div>
                 <figcaption className="mt-5 border-t border-ivory/20 pt-4 text-sm">
                   <span className="font-semibold">{t.clientName}</span>
                   {t.eventType && <span className="text-ivory/60">, {t.eventType}</span>}
