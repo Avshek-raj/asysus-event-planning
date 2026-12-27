@@ -1,17 +1,18 @@
 import Link from 'next/link';
+import Logo from './Logo';
 import ButtonLink from './motion/ButtonLink';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { NAV_LINKS, telLink, waLink } from '@/lib/utils';
-import type { SiteSettings } from '@/lib/types';
+import type { SiteLogo, SiteSettings } from '@/lib/types';
 
-export default function Footer({ settings }: { settings: SiteSettings }) {
+export default function Footer({ settings, logo }: { settings: SiteSettings; logo: SiteLogo }) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-ink text-ivory">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
-          <p className="font-serif text-3xl font-semibold">{settings.agencyName}</p>
+          <Logo logo={logo} name={settings.agencyName} onDark className="h-16" />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ivory/70">{settings.tagline}</p>
           <ButtonLink href={waLink(settings.whatsappNumber, `Namaste ${settings.agencyName}! I’d like to plan an event.`)} external className="btn-whatsapp mt-6">
             Chat on WhatsApp

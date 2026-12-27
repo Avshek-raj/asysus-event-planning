@@ -27,6 +27,7 @@ export const settingsQuery = groq`*[_type == "siteSettings"][0]{
 }`;
 
 export const siteImagesQuery = groq`*[_type == "siteImages"][0]{
+  "logo": logo{ asset, crop, hotspot, "isOpaque": asset->metadata.isOpaque }, logoLight, browserIcon,
   homeHero, aboutStory, ${LOOKBOOK_SLOTS.map((slot) => `${slot.field}, ${slot.field}More`).join(', ')}
 }`;
 

@@ -16,6 +16,7 @@ export default defineType({
   type: 'document',
   icon: ImageIcon,
   fieldsets: [
+    { name: 'brand', title: 'Company logo' },
     { name: 'home', title: 'Home page' },
     { name: 'about', title: 'About page' },
     {
@@ -25,6 +26,31 @@ export default defineType({
     },
   ],
   fields: [
+    defineField({
+      name: 'logo',
+      title: 'Logo',
+      type: 'image',
+      fieldset: 'brand',
+      description:
+        'Shown in the menu bar. Use a PNG or SVG with a transparent background, and crop away empty space around it so it does not look small. If empty, the original Asysus logo is used.',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'logoLight',
+      title: 'Logo for dark backgrounds (optional)',
+      type: 'image',
+      fieldset: 'brand',
+      description: 'A light version for the footer and the top of the home page. If empty, your logo is shown in white there.',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'browserIcon',
+      title: 'Browser tab icon (optional)',
+      type: 'image',
+      fieldset: 'brand',
+      description: 'A small square symbol, such as just the “A”.',
+      options: { hotspot: true },
+    }),
     defineField({
       name: 'homeHero',
       title: 'Large opening photo',

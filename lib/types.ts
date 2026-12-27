@@ -9,9 +9,20 @@ export interface SanityImage {
   tag?: string | null;
 }
 
+/** A logo upload; `isOpaque` is worked out by Sanity and means the file has no transparent background. */
+export interface LogoImage extends SanityImage {
+  isOpaque?: boolean | null;
+}
+
+export interface SiteLogo {
+  src: string;
+  onDark: { src: string; treatment: 'none' | 'white' | 'panel' };
+}
+
 /** One-off page photos set under "Website Images" in the Studio. */
 export type SiteImages = Partial<Record<'homeHero' | 'aboutStory' | LookbookField, SanityImage | null>> &
-  Partial<Record<`${LookbookField}More`, SanityImage[] | null>>;
+  Partial<Record<`${LookbookField}More`, SanityImage[] | null>> &
+  Partial<Record<'logo' | 'logoLight' | 'browserIcon', LogoImage | null>>;
 
 export type EventCategory = 'Wedding' | 'Mandap & Stage' | 'Haldi & Mehendi' | 'Corporate & Private';
 
